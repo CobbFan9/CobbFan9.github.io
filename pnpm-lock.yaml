@@ -179,8 +179,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@cobbfan9/asset-studio-web':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^3.2.0
+        version: 3.2.0
       '@cobbfan9/html-to-image':
         specifier: ^1.13.1
         version: 1.13.1
@@ -327,8 +327,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cobbfan9/asset-studio-web@2.0.0':
-    resolution: {integrity: sha512-hgLZAFAZa+BcSnJ/ohlvmyzRrYba6G640BWIYsbayCEW4AHmijxMyNK6gTpuSD7NshRoo4LK3STVfNTBfXvXQQ==}
+  '@cobbfan9/asset-studio-web@3.2.0':
+    resolution: {integrity: sha512-9o+52kDYSaZcyv3wgFFRheA0YXzU19dLhvpQp0BTexZluOHNm9KxEZZTivOdv5yxVV7Py9/SbPLLYuDryULMtg==}
     engines: {node: v26.x}
 
   '@cobbfan9/html-to-image@1.13.1':
@@ -759,9 +759,6 @@ packages:
 
   '@kurkle/color@0.3.4':
     resolution: {integrity: sha512-M5UknZPHRu3DEDWoipU6sE8PdkZ6Z/S+v4dD+Ke8IaNlpdSQah50lz1KtcFBa2vsdOnwbbnxJwVM4wty6udA5w==}
-
-  '@lunapaint/png-codec@0.2.0':
-    resolution: {integrity: sha512-S2Fk8+I27j8ZL585PlEK9hhljZcp6j+JWB5ZHAeePdufJMYHxXD2zlatLRaiy5riXRFqkCi/gong7yP9kSsEZg==}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -1418,8 +1415,8 @@ packages:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
 
-  pako@2.2.0:
-    resolution: {integrity: sha512-zJq6RP/5q+TO2OpFV3FHzlPnFjmkb7Nc99a5SNjJE+uu/PkpChs+NIZSSzbBoD+6kjiISXjfYdwj1ZRQ81dz/w==}
+  pako@3.0.3:
+    resolution: {integrity: sha512-tmrebBBYI5FOw8QICGwJNqE8fotC8R+gwcxOvoFNv+GKehOI6Lc6YBolNcQNnC4v96l1wt7rh102ifD4kVeZAQ==}
 
   path-exists@4.0.0:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
@@ -1435,6 +1432,9 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  png-tools@1.1.1:
+    resolution: {integrity: sha512-I9OoTrvTyVADIt6fpLyrK0cVHFCKnyARhT2mM4vAF8QOqe5KeTPhlTY0C4AcjTHbVM64jHakVCdLn3lq8unJag==}
 
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
@@ -1749,9 +1749,10 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cobbfan9/asset-studio-web@2.0.0':
+  '@cobbfan9/asset-studio-web@3.2.0':
     dependencies:
-      '@lunapaint/png-codec': 0.2.0
+      pako: 3.0.3
+      png-tools: 1.1.1
 
   '@cobbfan9/html-to-image@1.13.1': {}
 
@@ -2046,10 +2047,6 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@kurkle/color@0.3.4': {}
-
-  '@lunapaint/png-codec@0.2.0':
-    dependencies:
-      pako: 2.2.0
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
@@ -2567,7 +2564,7 @@ snapshots:
     dependencies:
       p-limit: 3.1.0
 
-  pako@2.2.0: {}
+  pako@3.0.3: {}
 
   path-exists@4.0.0: {}
 
@@ -2576,6 +2573,8 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@4.0.7: {}
+
+  png-tools@1.1.1: {}
 
   postcss-value-parser@4.2.0: {}
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styled from "styled-components";
 
 import { Card, CardRow } from "./page";
@@ -15,40 +15,39 @@ export interface AssetViewerPrefs {
 }
 
 export default function AssetViewer({ assetVersion, assetName, setLoading }: AssetViewerPrefs) {
-    const [assetBundle, setAssetBundle] = useState<Uint8Array | null>(null);
     const [imageList, setImageList] = useState<ImageType[]>([]);
     const [selectedImage, setSelectedImage] = useState<ImageType | null>(null);
-
-    useEffect(() => {
-        async function loadBundle() {
-            setAssetBundle(await getBundle(assetVersion, assetName));
-        }
-
-        loadBundle();
-
-        setSelectedImage(null);
-    }, [assetVersion, assetName]);
+    const assetViewerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         async function loadImages() {
-            if (assetBundle === null) {
-                console.warn("Tried to load images in image useEffect with null bundle");
-            } else {
-                setLoading(true);
+            setLoading(true);
+            setImageList([]);
+            setSelectedImage(null);
 
-                const images = await openBundle(assetBundle, assetName);
+            try {
+                const bundle = await getBundle(assetVersion, assetName);
+                const images = await openBundle(bundle, assetName);
                 setImageList(images);
-
                 setLoading(false);
+
+                requestAnimationFrame(() => {
+                    assetViewerRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                });
+            } catch (err) {
+                console.error("Failed to load asset bundle:", err);
             }
         }
 
         loadImages();
-    }, [assetBundle]);
+    }, [assetVersion, assetName, setLoading]);
 
     return (
         <>
-            <Card>
+            <Card ref={assetViewerRef}>
                 <CardRow>
                     {(imageList.length > 0) ? (
                         <ImageGrid>

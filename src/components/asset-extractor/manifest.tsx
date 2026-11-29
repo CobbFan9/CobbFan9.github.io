@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import styled from "styled-components";
 
 import { Card, CardRow } from "./page";
@@ -13,12 +13,20 @@ export interface ManifestProps {
 export default function Manifest({ setSelectedAssetName, assetVersion }: ManifestProps) {
     const [manifestEntries, setManifestEntries] = useState<string[]>([]);
     const [searchTerm, setSearchTerm] = useState("");
+    const manifestRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         async function loadManifest() {
             const manifestTemp = await getManifest(assetVersion);
 
             setManifestEntries(manifestTemp);
+
+            requestAnimationFrame(() => {
+                manifestRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
         }
 
         loadManifest();
@@ -31,10 +39,10 @@ export default function Manifest({ setSelectedAssetName, assetVersion }: Manifes
     }, [manifestEntries, searchTerm]);
 
     return (
-        <Card>
+        <Card ref={manifestRef} style={{ scrollMarginTop: "80px" }}>
             <FullWidthRow>
                 <ContentArea>
-                    <h3 style={{color: "var(--text-dark)"}}>Select an asset to load:</h3>
+                    <h3 style={{ color: "var(--text-dark)" }}>Select an asset to load:</h3>
 
                     <SearchInput type="text" placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
 
