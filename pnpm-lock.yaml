@@ -179,8 +179,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@cobbfan9/asset-studio-web':
-        specifier: ^3.2.0
-        version: 3.2.0
+        specifier: ^3.3.0
+        version: 3.3.0
       '@cobbfan9/html-to-image':
         specifier: ^1.13.1
         version: 1.13.1
@@ -327,8 +327,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cobbfan9/asset-studio-web@3.2.0':
-    resolution: {integrity: sha512-9o+52kDYSaZcyv3wgFFRheA0YXzU19dLhvpQp0BTexZluOHNm9KxEZZTivOdv5yxVV7Py9/SbPLLYuDryULMtg==}
+  '@cobbfan9/asset-studio-web@3.3.0':
+    resolution: {integrity: sha512-6pgKXVVHG/9aIreHthfCkVmlvjcxsvUzDCFD3sfYcmLSuUm2IzR5GGzgl47yDGgmRldHtEwFB5HFCJKi4++8Gg==}
     engines: {node: v26.x}
 
   '@cobbfan9/html-to-image@1.13.1':
@@ -1749,7 +1749,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cobbfan9/asset-studio-web@3.2.0':
+  '@cobbfan9/asset-studio-web@3.3.0':
     dependencies:
       pako: 3.0.3
       png-tools: 1.1.1

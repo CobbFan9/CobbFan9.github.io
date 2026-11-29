@@ -18,18 +18,28 @@ export default function AssetViewer({ assetVersion, assetName, setLoading }: Ass
     const [imageList, setImageList] = useState<ImageType[]>([]);
     const [selectedImage, setSelectedImage] = useState<ImageType | null>(null);
     const assetViewerRef = useRef<HTMLDivElement>(null);
+    const lastLoadedAsset = useRef<string | null>(null);
 
     useEffect(() => {
+        const currentAsset = `${assetVersion}_${assetName}`;
+        if (lastLoadedAsset.current === currentAsset) return;
+        lastLoadedAsset.current = currentAsset;
+
         async function loadImages() {
             setLoading(true);
             setImageList([]);
             setSelectedImage(null);
 
             try {
+                const start = performance.now();
+
                 const bundle = await getBundle(assetVersion, assetName);
                 const images = await openBundle(bundle, assetName);
                 setImageList(images);
                 setLoading(false);
+
+                const elapsed = performance.now() - start;
+                console.log(`Took ${(elapsed / 1000).toFixed(2)}s to extract a bundle`);
 
                 requestAnimationFrame(() => {
                     assetViewerRef.current?.scrollIntoView({
