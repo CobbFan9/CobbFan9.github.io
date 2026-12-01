@@ -10,6 +10,7 @@
         "lint": "eslint .",
         "preview": "vite preview",
         "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "generate:pages": "tsx gen/generate-pages.tsx",
         "generate:favicons": "tsx gen/generate-favicons.ts ./public",
         "generate": "pnpm run generate:pages && pnpm run generate:favicons"
