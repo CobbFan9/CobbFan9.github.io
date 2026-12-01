@@ -8,12 +8,12 @@ import type { DiffModalViewProps } from "./diff-modal-view";
 import DiffModalView from "./diff-modal-view";
 
 import { useLocBundleContext } from "../../ts/loc-bundle/context";
-import type { LocDiff } from "../../ts/loc-bundle/loader";
+import type { LocDiff, DiffFilter } from "../../ts/loc-bundle/loader";
 
 export default function DiffView() {
     const ctx = useLocBundleContext();
 
-    const [filter, setFilter] = useState<"new" | "changed" | "deleted">("new");
+    const [filter, setFilter] = useState<DiffFilter>("new");
     const [showModal, setShowModal] = useState(false);
     const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
@@ -49,6 +49,14 @@ export default function DiffView() {
                     string2: diff.inBothButDiff[selectedItem].file1,
                     string3: diff.inBothButDiff[selectedItem].file2,
                 };
+
+            case "versioned":
+                return {
+                    type: "changed",
+                    string1: selectedItem,
+                    string2: diff.inVersionedButDiff[selectedItem].file1,
+                    string3: diff.inVersionedButDiff[selectedItem].file2,
+                };
         }
     }, [selectedItem, filter, diff]);
 
@@ -79,8 +87,8 @@ const useDiff = (ref: React.RefObject<LocDiff>, subscribe: (cb: () => void) => (
 };
 
 interface FilterViewProps {
-    filter: "new" | "changed" | "deleted";
-    setFilter: React.Dispatch<React.SetStateAction<"new" | "changed" | "deleted">>;
+    filter: DiffFilter;
+    setFilter: React.Dispatch<React.SetStateAction<DiffFilter>>;
 }
 
 export function FilterView({ filter, setFilter }: FilterViewProps) {
@@ -100,6 +108,10 @@ export function FilterView({ filter, setFilter }: FilterViewProps) {
 
             <FilterButton $active={filter === "deleted"} onClick={() => setFilter("deleted")}>
                 Deleted ({Object.keys(diff.inFile2Not1).length})
+            </FilterButton>
+
+            <FilterButton $active={filter === "versioned"} onClick={() => setFilter("versioned")}>
+                New Version ({Object.keys(diff.inVersionedButDiff).length})
             </FilterButton>
         </FilterContainer>
     );
@@ -127,7 +139,7 @@ const FilterButton = styled.button<{ $active: boolean }>`
 `;
 
 interface DiffListProps {
-    filter: "new" | "changed" | "deleted";
+    filter: DiffFilter;
     onSelect: (value: string) => void;
 }
 
@@ -152,6 +164,10 @@ export function DiffList({ filter, onSelect }: DiffListProps) {
 
             case "deleted":
                 baseItems = Object.keys(diff.inFile2Not1);
+                break;
+
+            case "versioned":
+                baseItems = Object.keys(diff.inVersionedButDiff);
                 break;
 
             default:

@@ -55,7 +55,18 @@ ${metaTags}
 </body>
 </html>
 `,
-        { parser: "html" },
+        {
+            parser: "html",
+            semi: true,
+            singleQuote: false,
+            trailingComma: "all",
+            tabWidth: 4,
+            printWidth: 120,
+            bracketSpacing: true,
+            arrowParens: "always",
+            endOfLine: "lf",
+            singleAttributePerLine: false,
+        },
     );
 }
 

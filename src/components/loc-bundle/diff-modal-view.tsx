@@ -114,7 +114,7 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                     $copied={copiedF}
                                     onClick={() => handleCopy(setCopiedF, formatString(props.string2))}
                                 >
-                                    {copiedR ? "Copied!" : "Copy"}
+                                    {copiedF ? "Copied!" : "Copy"}
                                 </CopyButton>
                             </CardHeader>
 
@@ -231,7 +231,7 @@ function renderDiff(oldStr: string, newStr: string) {
     return parts.map((part, i) => {
         if (part.added) {
             return (
-                <span key={i} style={{ background: "rgba(80,255,120,0.50)" }}>
+                <span key={i} style={{ background: "rgba(80,255,120,0.75)" }}>
                     {part.value}
                 </span>
             );
@@ -239,7 +239,7 @@ function renderDiff(oldStr: string, newStr: string) {
 
         if (part.removed) {
             return (
-                <span key={i} style={{ background: "rgba(255,80,80,0.50)" }}>
+                <span key={i} style={{ background: "rgba(255, 80, 80, 0.75)" }}>
                     {part.value}
                 </span>
             );

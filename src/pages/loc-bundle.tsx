@@ -18,6 +18,7 @@ export default function LocBundle() {
         inFile1Not2: {},
         inFile2Not1: {},
         inBothButDiff: {},
+        inVersionedButDiff: {},
     });
 
     const diffListeners = useRef(new Set<() => void>());
