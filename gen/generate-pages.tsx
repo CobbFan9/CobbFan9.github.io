@@ -8,9 +8,9 @@ import { createServer } from "vite";
 
 const vite = await createServer({
     server: {
-        middlewareMode: true
+        middlewareMode: true,
     },
-    appType: "custom"
+    appType: "custom",
 });
 
 const { Pages } = await vite.ssrLoadModule("/src/pages.tsx");
@@ -22,7 +22,7 @@ export type PageDefinition = {
     PageMainPath: string;
     PageAliasPaths: string[];
     PageMetaTags: React.ReactElement[];
-}
+};
 
 const DIST_DIR = path.posix.resolve("./");
 const HTML_DIR = path.posix.join(DIST_DIR, "html");
@@ -32,10 +32,11 @@ async function getPageHtml(page: PageDefinition): Promise<string> {
         <>
             <title>{page.PageTitle}</title>
             {page.PageMetaTags}
-        </>
+        </>,
     ).replace(/></g, ">\n<");
 
-    return await prettier.format(`<!DOCTYPE html>
+    return await prettier.format(
+        `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${metaTags}
@@ -60,25 +61,32 @@ ${metaTags}
     <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
-`, { parser: "html" });
+`,
+        {
+            parser: "html",
+            semi: true,
+            singleQuote: false,
+            trailingComma: "all",
+            tabWidth: 4,
+            printWidth: 120,
+            bracketSpacing: true,
+            arrowParens: "always",
+            endOfLine: "lf",
+            singleAttributePerLine: false,
+        },
+    );
 }
 
 async function generatePage(page: PageDefinition): Promise<void> {
-    const paths = [
-        page.PageMainPath,
-        ...page.PageAliasPaths,
-    ];
+    const paths = [page.PageMainPath, ...page.PageAliasPaths];
 
     for (const pagePath of paths) {
-        const outputFile = pagePath === "*"
-            ? path.posix.join(HTML_DIR, "404.html")
-            : pagePath === "/"
-                ? path.posix.join(HTML_DIR, "index.html")
-                : path.posix.join(
-                    HTML_DIR,
-                    pagePath.replace(/^\/+|\/+$/g, ""),
-                    "index.html"
-                );
+        const outputFile =
+            pagePath === "*"
+                ? path.posix.join(HTML_DIR, "404.html")
+                : pagePath === "/"
+                  ? path.posix.join(HTML_DIR, "index.html")
+                  : path.posix.join(HTML_DIR, pagePath.replace(/^\/+|\/+$/g, ""), "index.html");
 
         await fs.mkdir(path.posix.dirname(outputFile), { recursive: true });
         await fs.writeFile(outputFile, await getPageHtml(page), "utf8");
@@ -88,8 +96,7 @@ async function generatePage(page: PageDefinition): Promise<void> {
 }
 
 function getSitemapXml(): string {
-    const urls = Pages
-        .filter((page: PageDefinition) => page.PageMainPath !== "*")
+    const urls = Pages.filter((page: PageDefinition) => page.PageMainPath !== "*")
         .map((page: PageDefinition) => {
             const url = new URL(page.PageMainPath, "https://CobbFan9.github.io");
 
@@ -107,22 +114,18 @@ ${urls}
 }
 
 function getViteConfigTs(): string {
-    const rollupOptions = Pages
-        .map((page: PageDefinition) => {
-            const absoluteHtmlPath = page.PageMainPath === "*"
+    const rollupOptions = Pages.map((page: PageDefinition) => {
+        const absoluteHtmlPath =
+            page.PageMainPath === "*"
                 ? path.posix.join(HTML_DIR, "404.html")
                 : page.PageMainPath === "/"
-                    ? path.posix.join(HTML_DIR, "index.html")
-                    : path.posix.join(
-                        HTML_DIR,
-                        `${page.PageMainPath.replace(/^\/+|\/+$/g, "")}/index.html`
-                    );
+                  ? path.posix.join(HTML_DIR, "index.html")
+                  : path.posix.join(HTML_DIR, `${page.PageMainPath.replace(/^\/+|\/+$/g, "")}/index.html`);
 
-            const htmlPath = path.posix.relative(DIST_DIR, absoluteHtmlPath);
+        const htmlPath = path.posix.relative(DIST_DIR, absoluteHtmlPath);
 
-            return `                ${JSON.stringify(page.PageName)}: ${JSON.stringify(htmlPath)}`;
-        })
-        .join(",\n");
+        return `                ${JSON.stringify(page.PageName)}: ${JSON.stringify(htmlPath)}`;
+    }).join(",\n");
 
     return `import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -182,22 +185,14 @@ async function main(): Promise<void> {
 
     const sitemapFile = path.posix.join(DIST_DIR, "public", "sitemap.xml");
 
-    await fs.writeFile(
-        sitemapFile,
-        getSitemapXml(),
-        "utf8"
-    );
+    await fs.writeFile(sitemapFile, getSitemapXml(), "utf8");
 
-    console.log("Done generating sitemap...")
-    console.log("Generating vite.config.ts...")
+    console.log("Done generating sitemap...");
+    console.log("Generating vite.config.ts...");
 
     const viteConfigFile = path.posix.join(DIST_DIR, "vite.config.ts");
 
-    await fs.writeFile(
-        viteConfigFile,
-        getViteConfigTs(),
-        "utf8"
-    );
+    await fs.writeFile(viteConfigFile, getViteConfigTs(), "utf8");
 
     console.log("Done generating vite.config.ts...");
 

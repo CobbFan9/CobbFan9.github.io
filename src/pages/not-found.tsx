@@ -5,7 +5,7 @@ export default function NotFound() {
         <Page>
             <h1>Uh oh... this page doesn't exist</h1>
         </Page>
-    )
+    );
 }
 
 const Page = styled.div`

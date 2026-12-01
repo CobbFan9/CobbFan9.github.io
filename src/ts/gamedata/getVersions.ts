@@ -5,15 +5,12 @@ export async function getGamedataVersions(filename: string): Promise<GamedataVer
 
     resp.push(await getLatest(filename));
 
-    resp.push(...await getGitRepoCommitLogs(filename));
+    resp.push(...(await getGitRepoCommitLogs(filename)));
 
     const byVersion = new Map<string, GamedataVersion>();
     for (const version of resp) {
         const existing = byVersion.get(version.version);
-        if (
-            !existing ||
-            new Date(version.date) < new Date(existing.date)
-        ) {
+        if (!existing || new Date(version.date) < new Date(existing.date)) {
             byVersion.set(version.version, version);
         }
     }
@@ -29,22 +26,24 @@ async function getLatest(filename: string): Promise<GamedataVersion> {
         version: "Latest",
         date: "",
         url: `https://raw.githubusercontent.com/CobbFan9/cobbfan9.github.io-storage/main/${filename}`,
-        includeInOld: false
-    }
+        includeInOld: false,
+    };
 
-    let respJson
+    let respJson;
 
     try {
-        const response = await fetch(`https://api.github.com/repos/CobbFan9/cobbfan9.github.io-storage/commits?path=${filename}`)
+        const response = await fetch(
+            `https://api.github.com/repos/CobbFan9/cobbfan9.github.io-storage/commits?path=${filename}`,
+        );
         if (!response.ok) {
             console.error(`Failed to get versions: ${response.status}: ${response.text}`);
             return resp;
         }
 
-        respJson = await response.json()
+        respJson = await response.json();
     } catch (e) {
         console.error(`Failed to get gitRepoCommitLogs: ${e}`);
-        return resp;;
+        return resp;
     }
 
     resp.date = respJson[0]?.commit?.committer?.date;
@@ -52,27 +51,27 @@ async function getLatest(filename: string): Promise<GamedataVersion> {
     return resp;
 }
 
-const commitsToIgnore: string[] = []
+const commitsToIgnore: string[] = [];
 
 async function getGitRepoCommitLogs(filename: string): Promise<GamedataVersion[]> {
-    const url = `https://api.github.com/repos/CobbFan9/cobbfan9.github.io-storage/commits?path=${filename}`
+    const url = `https://api.github.com/repos/CobbFan9/cobbfan9.github.io-storage/commits?path=${filename}`;
 
-    let respJson
+    let respJson;
 
     try {
-        const response = await fetch(url)
+        const response = await fetch(url);
         if (!response.ok) {
             console.error(`Failed to get versions: ${response.status}: ${response.text}`);
             return [];
         }
 
-        respJson = await response.json()
+        respJson = await response.json();
     } catch (e) {
         console.error(`Failed to get gitRepoCommitLogs: ${e}`);
         return [];
     }
 
-    let resp: GamedataVersion[] = []
+    let resp: GamedataVersion[] = [];
 
     let firstChildMarker = true;
 
@@ -85,14 +84,18 @@ async function getGitRepoCommitLogs(filename: string): Promise<GamedataVersion[]
             version: "",
             url: "",
             includeInOld: true,
-        }
+        };
 
         if (commit.commit != null) {
-            if (commit.commit.message != null && commit.commit.committer != null && commit.commit.committer.date != null) {
+            if (
+                commit.commit.message != null &&
+                commit.commit.committer != null &&
+                commit.commit.committer.date != null
+            ) {
                 working.commitHash = commit.sha;
                 working.date = commit.commit.committer.date;
                 working.version = commit.commit.message;
-                if (commitsToIgnore.some(ignore => commit.commit.message.includes(ignore))) {
+                if (commitsToIgnore.some((ignore) => commit.commit.message.includes(ignore))) {
                     continue;
                 }
 
@@ -101,14 +104,14 @@ async function getGitRepoCommitLogs(filename: string): Promise<GamedataVersion[]
                     firstChildMarker = false;
                 }
 
-                working.url = `https://raw.githubusercontent.com/CobbFan9/cobbfan9.github.io-storage/${working.commitHash}/${filename}`
+                working.url = `https://raw.githubusercontent.com/CobbFan9/cobbfan9.github.io-storage/${working.commitHash}/${filename}`;
 
                 resp.push(working);
             } else {
-                console.log(commit.commit)
+                console.log(commit.commit);
             }
         } else {
-            console.log(commit)
+            console.log(commit);
         }
     }
 

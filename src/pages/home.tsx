@@ -20,12 +20,12 @@ const appCardList: AppCardModel[] = [
     {
         Title: "SWGoH Asset Extractor Web",
         Desc: "Extract SWGoH from the comfort of your browser",
-        Link: "/asset-extractor-web"
+        Link: "/asset-extractor-web",
     },
     {
         Title: "SWGoH Localization String Parser",
         Desc: "Understand raw localization strings",
-        Link: "/loc-bundle-format"
+        Link: "/loc-bundle-format",
     },
     {
         Title: "SWGoH Update Frequency",
@@ -35,7 +35,5 @@ const appCardList: AppCardModel[] = [
 ];
 
 export default function Home() {
-    return (
-        <AppList cards={appCardList} />
-    )
+    return <AppList cards={appCardList} />;
 }

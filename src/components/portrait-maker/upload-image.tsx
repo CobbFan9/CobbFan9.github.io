@@ -2,10 +2,10 @@ import styled from "styled-components";
 import { useState, useEffect } from "react";
 
 import { usePortraitMakerCtx } from "../../ts/portrait-maker/context";
-import { GetAssetVersionGithub } from "../../ts/portrait-maker/assetVersion"
+import { GetAssetVersionGithub } from "../../ts/portrait-maker/assetVersion";
 
 import HelpBtn from "../help-btn";
-import { Card, CardRow } from "./card"
+import { Card, CardRow } from "./card";
 
 export default function UploadImage() {
     return (
@@ -28,7 +28,7 @@ function UploadFile() {
         const reader = new FileReader();
         reader.onload = function (event) {
             if (!event.target || typeof event.target.result !== "string") {
-                console.error(`Invalid imageUrl onload`)
+                console.error(`Invalid imageUrl onload`);
             }
 
             ctx.setImageUrl(event.target?.result as string);
@@ -39,7 +39,9 @@ function UploadFile() {
 
     return (
         <CardRow>
-            <label htmlFor="upload" className="common-button">Choose Image</label>
+            <label htmlFor="upload" className="common-button">
+                Choose Image
+            </label>
             <input type="file" id="upload" accept="image/*" style={{ display: "none" }} onChange={onFileUpload}></input>
         </CardRow>
     );
@@ -68,7 +70,7 @@ function UploadSWGoHAsset() {
         const wakeAE = async () => {
             const assetVersion = await GetAssetVersionGithub();
             fetch(`${AEURL}/Asset/list?version=${assetVersion}`);
-        }
+        };
 
         wakeAE();
     }, []);
@@ -110,7 +112,7 @@ function UploadSWGoHAsset() {
             const reader = new FileReader();
             reader.onload = function (event) {
                 if (!event.target || typeof event.target.result !== "string") {
-                    console.error(`Invalid imageUrl onload`)
+                    console.error(`Invalid imageUrl onload`);
                 }
 
                 ctx.setImageUrl(event.target?.result as string);
@@ -119,19 +121,28 @@ function UploadSWGoHAsset() {
             reader.readAsDataURL(data);
 
             setButtonStatus("loaded");
-            setTimeout(() => { setButtonStatus("idle") }, 2000);
+            setTimeout(() => {
+                setButtonStatus("idle");
+            }, 2000);
         } catch (error) {
             console.error(error);
             setButtonStatus("failed");
-            setTimeout(() => { setButtonStatus("idle") }, 2000);
+            setTimeout(() => {
+                setButtonStatus("idle");
+            }, 2000);
         }
-    }
+    };
 
     return (
         <CardRow>
             <InputLabel htmlFor="loadSwgohAsset">SWGoH Asset:</InputLabel>
             <InputImageSpan>
-                <select id="loadSwgohAsset" className="common-button" onFocus={handleFocus} onChange={(e) => setSelectedAsset(e.target.value)}>
+                <select
+                    id="loadSwgohAsset"
+                    className="common-button"
+                    onFocus={handleFocus}
+                    onChange={(e) => setSelectedAsset(e.target.value)}
+                >
                     {loading ? (
                         <option>Loading...</option>
                     ) : assets.length === 0 ? (
@@ -146,9 +157,16 @@ function UploadSWGoHAsset() {
                 </select>
                 <HelpBtn text="Download a SWGoH Asset. Limited, may be slow." />
             </InputImageSpan>
-            <button id="loadSwgohAssetBtn" className={`common-button ${buttonStatus}`} onClick={handleDownload} disabled={buttonStatus === "loading"}>{buttonText[buttonStatus]}</button>
+            <button
+                id="loadSwgohAssetBtn"
+                className={`common-button ${buttonStatus}`}
+                onClick={handleDownload}
+                disabled={buttonStatus === "loading"}
+            >
+                {buttonText[buttonStatus]}
+            </button>
         </CardRow>
-    )
+    );
 }
 
 const InputLabel = styled.label`
@@ -185,7 +203,9 @@ const InputImageSpan = styled.span`
         font-size: 16px;
         outline: none;
 
-        transition: border-color 0.2s, box-shadow 0.2s;
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
         margin: 6px 0;
@@ -224,7 +244,7 @@ function UploadUrl() {
     };
 
     const [buttonStatus, setButtonStatus] = useState<ButtonStatus>("idle");
-    const [inputUrl, setInputUrl] = useState("")
+    const [inputUrl, setInputUrl] = useState("");
 
     const handleDownload = async () => {
         if (inputUrl === "") {
@@ -243,7 +263,7 @@ function UploadUrl() {
             const reader = new FileReader();
             reader.onload = function (event) {
                 if (!event.target || typeof event.target.result !== "string") {
-                    console.error(`Invalid imageUrl onload`)
+                    console.error(`Invalid imageUrl onload`);
                 }
 
                 ctx.setImageUrl(event.target?.result as string);
@@ -252,22 +272,37 @@ function UploadUrl() {
             reader.readAsDataURL(data);
 
             setButtonStatus("loaded");
-            setTimeout(() => { setButtonStatus("idle") }, 2000);
+            setTimeout(() => {
+                setButtonStatus("idle");
+            }, 2000);
         } catch (error) {
             console.error(error);
             setButtonStatus("failed");
-            setTimeout(() => { setButtonStatus("idle") }, 8000);
+            setTimeout(() => {
+                setButtonStatus("idle");
+            }, 8000);
         }
-    }
+    };
 
     return (
         <CardRow>
             <InputLabel htmlFor="urlInput">Image URL:</InputLabel>
             <InputImageSpan>
-                <input type="text" id="urlInput" placeholder="https://example.com/image.png" onChange={(e) => setInputUrl(e.target.value)} />
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com/image.png"
+                    onChange={(e) => setInputUrl(e.target.value)}
+                />
                 <HelpBtn text="Enter a direct link to an image (ending in .png, .jpg, etc)." />
             </InputImageSpan>
-            <button className={`common-button ${buttonStatus}`} onClick={handleDownload} disabled={buttonStatus === "loading"}>{buttonText[buttonStatus]}</button>
+            <button
+                className={`common-button ${buttonStatus}`}
+                onClick={handleDownload}
+                disabled={buttonStatus === "loading"}
+            >
+                {buttonText[buttonStatus]}
+            </button>
         </CardRow>
-    )
+    );
 }

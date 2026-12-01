@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
 
-import { DSHothPayoutMap, LSHothPayoutMap, DSGeoPayoutMap, LSGeoPayoutMap, RotePayoutMap } from "./lotsOfDataThatIDidntLikeInOtherFiles";
+import {
+    DSHothPayoutMap,
+    LSHothPayoutMap,
+    DSGeoPayoutMap,
+    LSGeoPayoutMap,
+    RotePayoutMap,
+} from "./lotsOfDataThatIDidntLikeInOtherFiles";
 
 export default function TBOption() {
     const ctx = useCrystalCalcCtx();
@@ -23,11 +29,11 @@ export default function TBOption() {
             const dsCrystals = selectedStarMapDS[selectedStarDS] ?? 0;
             const lsCrystals = selectedStarMapLS[selectedStarLS] ?? 0;
 
-            ctx.SetCrystalsCounted(prev => ({
+            ctx.SetCrystalsCounted((prev) => ({
                 ...prev,
                 "TBOption_DS TB": dsCrystals / 28,
                 "TBOption_LS TB": lsCrystals / 28,
-            }))
+            }));
         }
 
         function syncLocalStorage() {
@@ -38,20 +44,26 @@ export default function TBOption() {
         if (!ready) return;
         syncPayout();
         syncLocalStorage();
-    }, [selectedDSTB, selectedLSTB, selectedStarDS, selectedStarLS, selectedStarMapDS, selectedStarMapLS, ready])
+    }, [selectedDSTB, selectedLSTB, selectedStarDS, selectedStarLS, selectedStarMapDS, selectedStarMapLS, ready]);
 
     useEffect(() => {
         function loadLocalStorage() {
             if (ctx.LocalStorageManager.data.TBOptionData === undefined) return;
 
-            const parts = ctx.LocalStorageManager.data.TBOptionData.split("||")
+            const parts = ctx.LocalStorageManager.data.TBOptionData.split("||");
             if (parts.length !== 4) {
                 console.error(`Invalid length parts: ${parts.length}, ${parts}`);
                 return;
             }
 
             try {
-                if (parts[0] === undefined || parts[1] === undefined || parts[2] === undefined || parts[3] === undefined) return;
+                if (
+                    parts[0] === undefined ||
+                    parts[1] === undefined ||
+                    parts[2] === undefined ||
+                    parts[3] === undefined
+                )
+                    return;
             } catch (e) {
                 console.error(`Part was somehow undefined ${parts}`);
             }
@@ -116,7 +128,7 @@ export default function TBOption() {
         if (e.target.value !== selectedDSTB && isDS) {
             setSelectedStarDS("-1");
         } else if (e.target.value !== selectedLSTB && !isDS) {
-            setSelectedStarLS("-1")
+            setSelectedStarLS("-1");
         }
 
         setMap(e.target.value, isDS);
@@ -139,15 +151,37 @@ export default function TBOption() {
                 <p style={{ marginBottom: "0px", marginTop: "5px" }}>On average, what do you get from TB?</p>
             </CardHeader>
             <CardRow>
-                <select id="tbSelectorDS" value={selectedDSTB} onChange={(e) => onChangeSelectTB(e, true)} className="common-button truncate-select" style={{ marginTop: "0px" }}>
-                    <option key="tbSelectorDSDefault" value="0">Select DS TB</option>
-                    <option key="tbSelectorDSHoth" value="1">DS Hoth</option>
-                    <option key="tbSelectorDSGeo" value="2">DS Geo</option>
-                    <option key="tbSelectorDSRote" value="3">RoTE</option>
+                <select
+                    id="tbSelectorDS"
+                    value={selectedDSTB}
+                    onChange={(e) => onChangeSelectTB(e, true)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "0px" }}
+                >
+                    <option key="tbSelectorDSDefault" value="0">
+                        Select DS TB
+                    </option>
+                    <option key="tbSelectorDSHoth" value="1">
+                        DS Hoth
+                    </option>
+                    <option key="tbSelectorDSGeo" value="2">
+                        DS Geo
+                    </option>
+                    <option key="tbSelectorDSRote" value="3">
+                        RoTE
+                    </option>
                 </select>
 
-                <select id="tbStarSelectorDS" value={selectedStarDS} onChange={(e) => onChangeSelectTBStar(e, true)} className="common-button truncate-select" style={{ marginTop: "5px" }}>
-                    <option key="tbSelectorDSDefault" value="-1">Select DS TB Star Count</option>
+                <select
+                    id="tbStarSelectorDS"
+                    value={selectedStarDS}
+                    onChange={(e) => onChangeSelectTBStar(e, true)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "5px" }}
+                >
+                    <option key="tbSelectorDSDefault" value="-1">
+                        Select DS TB Star Count
+                    </option>
                     {Object.entries(selectedStarMapDS).map(([starCount, payout]) => (
                         <option key={`tbSelectorDS-${starCount}`} value={starCount}>
                             {`${starCount} (${payout} crystals)`}
@@ -155,15 +189,37 @@ export default function TBOption() {
                     ))}
                 </select>
 
-                <select id="tbSelectorLS" value={selectedLSTB} onChange={(e) => onChangeSelectTB(e, false)} className="common-button truncate-select" style={{ marginTop: "20px" }}>
-                    <option key="tbSelectorLSDefault" value="0">Select LS TB</option>
-                    <option key="tbSelectorLSHoth" value="1">LS Hoth</option>
-                    <option key="tbSelectorLSGeo" value="2">LS Geo</option>
-                    <option key="tbSelectorLSRote" value="3">RoTE</option>
+                <select
+                    id="tbSelectorLS"
+                    value={selectedLSTB}
+                    onChange={(e) => onChangeSelectTB(e, false)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "20px" }}
+                >
+                    <option key="tbSelectorLSDefault" value="0">
+                        Select LS TB
+                    </option>
+                    <option key="tbSelectorLSHoth" value="1">
+                        LS Hoth
+                    </option>
+                    <option key="tbSelectorLSGeo" value="2">
+                        LS Geo
+                    </option>
+                    <option key="tbSelectorLSRote" value="3">
+                        RoTE
+                    </option>
                 </select>
 
-                <select id="tbStarSelectorLS" value={selectedStarLS} onChange={(e) => onChangeSelectTBStar(e, false)} className="common-button truncate-select" style={{ marginTop: "5px" }}>
-                    <option key="tbSelectorLSDefault" value="-1">Select LS TB Star Count</option>
+                <select
+                    id="tbStarSelectorLS"
+                    value={selectedStarLS}
+                    onChange={(e) => onChangeSelectTBStar(e, false)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "5px" }}
+                >
+                    <option key="tbSelectorLSDefault" value="-1">
+                        Select LS TB Star Count
+                    </option>
                     {Object.entries(selectedStarMapLS).map(([starCount, payout]) => (
                         <option key={`tbSelectorLS-${starCount}`} value={starCount}>
                             {`${starCount} (${payout} crystals)`}

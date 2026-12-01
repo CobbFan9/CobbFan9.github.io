@@ -1,5 +1,3 @@
-
-
 export default async function getGithubVersion(): Promise<string> {
     const resp = await fetch("https://raw.githubusercontent.com/swgoh-utils/gamedata/refs/heads/main/meta.json");
     if (!resp.ok) {

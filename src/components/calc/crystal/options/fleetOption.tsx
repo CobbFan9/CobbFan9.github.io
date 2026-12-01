@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
@@ -13,9 +13,9 @@ export default function FleetOption() {
     const [selectedFleetPayout, setSelectedFleetPayout] = useState("-1");
 
     function syncCrystalCount(newPayout: number, payoutGroup: string) {
-        ctx.SetCrystalsCounted(prev => ({
+        ctx.SetCrystalsCounted((prev) => ({
             ...prev,
-            "FleetOption_Fleet Arena": newPayout
+            "FleetOption_Fleet Arena": newPayout,
         }));
 
         ctx.LocalStorageManager.data.FleetPayout = payoutGroup;
@@ -28,7 +28,7 @@ export default function FleetOption() {
                 return;
             }
 
-            const fleetPayout = fleetPayoutMap[ctx.LocalStorageManager.data.FleetPayout]
+            const fleetPayout = fleetPayoutMap[ctx.LocalStorageManager.data.FleetPayout];
 
             if (fleetPayout === undefined) {
                 console.error(`fleetPayoutMap missing ${ctx.LocalStorageManager.data.FleetPayout}`);
@@ -37,7 +37,7 @@ export default function FleetOption() {
 
             setSelectedFleetPayout(ctx.LocalStorageManager.data.FleetPayout);
             syncCrystalCount(fleetPayout, ctx.LocalStorageManager.data.FleetPayout);
-        };
+        }
 
         PageLoadSync();
     }, []);
@@ -49,7 +49,9 @@ export default function FleetOption() {
 
         const selected = fleetPayoutMap[e.target.value];
         if (selected === undefined) {
-            console.error(`Ran into e.target.value not being in fleetPayoutMap in onFleetCrystalsSelectorChange! e.target.value: ${e.target.value}`);
+            console.error(
+                `Ran into e.target.value not being in fleetPayoutMap in onFleetCrystalsSelectorChange! e.target.value: ${e.target.value}`,
+            );
             return;
         }
 
@@ -61,11 +63,21 @@ export default function FleetOption() {
         <CollapsibleCard title="Fleet Arena">
             <CardHeader style={{ marginBottom: "5px" }}>
                 <h2 style={{ marginBottom: "0px", marginTop: "0px" }}>Fleet Arena</h2>
-                <p style={{ marginBottom: "0px", marginTop: "5px" }}>On average, what is your position in fleet arena?</p>
+                <p style={{ marginBottom: "0px", marginTop: "5px" }}>
+                    On average, what is your position in fleet arena?
+                </p>
             </CardHeader>
             <CardRow>
-                <select id="fleetCrystalsSelector" value={selectedFleetPayout} onChange={onFleetCrystalsSelectorChange} className="common-button truncate-select" style={{ marginTop: "0px" }}>
-                    <option key="fleetCrystalsSelectorDefault" value="-1">Select Fleet Payout</option>
+                <select
+                    id="fleetCrystalsSelector"
+                    value={selectedFleetPayout}
+                    onChange={onFleetCrystalsSelectorChange}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "0px" }}
+                >
+                    <option key="fleetCrystalsSelectorDefault" value="-1">
+                        Select Fleet Payout
+                    </option>
                     {Object.entries(fleetPayoutMap).map(([position, payout]) => (
                         <option key={position} value={position}>
                             {`${position} (${payout} crystals)`}
@@ -74,5 +86,5 @@ export default function FleetOption() {
                 </select>
             </CardRow>
         </CollapsibleCard>
-    )
+    );
 }

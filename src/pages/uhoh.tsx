@@ -5,7 +5,7 @@ export default function UhOh() {
         <Page>
             <h1>Uh oh... something really weird happened</h1>
         </Page>
-    )
+    );
 }
 
 const Page = styled.div`

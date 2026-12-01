@@ -48,50 +48,36 @@ export type PortraitMakerContext = {
     subscribe: (cb: () => void) => () => void;
     notify: () => void;
 
-    versionRef: number
+    versionRef: number;
     setVersionRef: React.Dispatch<React.SetStateAction<number>>;
 
     notifyReady: () => void;
 
     renderHighQuality: () => Promise<string>;
-}
+};
 
 export function usePortraitMakerCtx() {
     const ctx = useContext(PortraitMakerCtx);
 
     if (!ctx) {
-        throw new Error(
-            "usePortraitMakerCtx must be used within PortraitMakerProvider"
-        );
+        throw new Error("usePortraitMakerCtx must be used within PortraitMakerProvider");
     }
 
     return ctx;
 }
 
 export const useBooleanCtx = (ref: RefObject<boolean>, subscribe: (cb: () => void) => () => void) => {
-    return React.useSyncExternalStore(
-        subscribe,
-        () => ref.current!
-    );
+    return React.useSyncExternalStore(subscribe, () => ref.current!);
 };
 
 export const useNumberCtx = (ref: RefObject<number>, subscribe: (cb: () => void) => () => void) => {
-    return React.useSyncExternalStore(
-        subscribe,
-        () => ref.current!
-    );
+    return React.useSyncExternalStore(subscribe, () => ref.current!);
 };
 
 export const useStringCtx = (ref: RefObject<string>, subscribe: (cb: () => void) => () => void) => {
-    return React.useSyncExternalStore(
-        subscribe,
-        () => ref.current!
-    );
+    return React.useSyncExternalStore(subscribe, () => ref.current!);
 };
 
 export const useAlignmentCtx = (ref: RefObject<Alignment>, subscribe: (cb: () => void) => () => void) => {
-    return React.useSyncExternalStore(
-        subscribe,
-        () => ref.current!
-    );
+    return React.useSyncExternalStore(subscribe, () => ref.current!);
 };

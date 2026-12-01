@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { useEffect, useState } from "react";
 
-import { Card, CardRow } from "./page"
+import { Card, CardRow } from "./page";
 
 import { useLocBundleContext } from "../../ts/loc-bundle/context";
 import { Load } from "../../ts/loc-bundle/loader";
@@ -19,10 +19,7 @@ export default function VersionSelect({ onAdd }: VersionSelectProps) {
         if (!shouldLoad) return;
 
         async function runLoader() {
-            const result = await Load(
-                ctx.SelectedVersionNew.current,
-                ctx.SelectedVersionOld.current
-            );
+            const result = await Load(ctx.SelectedVersionNew.current, ctx.SelectedVersionOld.current);
 
             ctx.Diff.current = result;
             ctx.notify();
@@ -36,9 +33,7 @@ export default function VersionSelect({ onAdd }: VersionSelectProps) {
     }, [shouldLoad]);
 
     function onNewVersionSelection(e: React.ChangeEvent<HTMLSelectElement>) {
-        const selected = ctx.LocVersions.find(
-            v => v.version === e.target.value
-        );
+        const selected = ctx.LocVersions.find((v) => v.version === e.target.value);
 
         if (selected) {
             ctx.SelectedVersionNew.current = selected;
@@ -46,9 +41,7 @@ export default function VersionSelect({ onAdd }: VersionSelectProps) {
     }
 
     function onOldVersionSelection(e: React.ChangeEvent<HTMLSelectElement>) {
-        const selected = ctx.LocVersions.find(
-            v => v.version === e.target.value
-        );
+        const selected = ctx.LocVersions.find((v) => v.version === e.target.value);
 
         if (selected) {
             ctx.SelectedVersionOld.current = selected;
@@ -64,7 +57,12 @@ export default function VersionSelect({ onAdd }: VersionSelectProps) {
             <CardRow>
                 <InputLabel htmlFor="loc-bundle-ver-select">Select Newer Localization Version:</InputLabel>
                 <InputSpan>
-                    <select id="loc-bundle-ver-select" defaultValue={"Latest"} onChange={onNewVersionSelection} className="common-button">
+                    <select
+                        id="loc-bundle-ver-select"
+                        defaultValue={"Latest"}
+                        onChange={onNewVersionSelection}
+                        className="common-button"
+                    >
                         {ctx.LocVersions.map((version) => (
                             <option key={version.version} value={version.version}>
                                 {`${version.version} - ${new Date(version.date).toLocaleDateString()}`}
@@ -76,22 +74,27 @@ export default function VersionSelect({ onAdd }: VersionSelectProps) {
             <CardRow>
                 <InputLabel htmlFor="loc-bundle-old-ver-select">Select Older Localization Version:</InputLabel>
                 <InputSpan>
-                    <select id="loc-bundle-old-ver-select" defaultValue={"Latest"} onChange={onOldVersionSelection} className="common-button">
-                        {ctx.LocVersions
-                            .filter(version => version.includeInOld === true)
-                            .map((version) => (
-                                <option key={version.version} value={version.version}>
-                                    {`${version.version} - ${new Date(version.date).toLocaleDateString()}`}
-                                </option>
-                            ))}
+                    <select
+                        id="loc-bundle-old-ver-select"
+                        defaultValue={"Latest"}
+                        onChange={onOldVersionSelection}
+                        className="common-button"
+                    >
+                        {ctx.LocVersions.filter((version) => version.includeInOld === true).map((version) => (
+                            <option key={version.version} value={version.version}>
+                                {`${version.version} - ${new Date(version.date).toLocaleDateString()}`}
+                            </option>
+                        ))}
                     </select>
                 </InputSpan>
             </CardRow>
             <CardRow>
-                <button id="load-loc-versions" onClick={onClickLoadVersions} className="common-button">Load Localization Bundles</button>
+                <button id="load-loc-versions" onClick={onClickLoadVersions} className="common-button">
+                    Load Localization Bundles
+                </button>
             </CardRow>
         </Card>
-    )
+    );
 }
 
 const InputLabel = styled.label`
@@ -128,7 +131,9 @@ const InputSpan = styled.span`
         font-size: 16px;
         outline: none;
 
-        transition: border-color 0.2s, box-shadow 0.2s;
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
         margin: 6px 0;

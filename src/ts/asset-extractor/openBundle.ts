@@ -1,40 +1,34 @@
-import type { RequestEnvelopePayload, InitPayload } from "./RequestEnvelope";
-import { RequestEnvelope } from "./RequestEnvelope";
 import type { ImageType } from "./imageType";
 
-export default function openBundle(bundle: Uint8Array, name: string): Promise<ImageType[]> {
-    return new Promise((resolve, reject) => {
-        const worker = new Worker(
-            new URL("./bundle-worker.ts", import.meta.url),
-            { type: "module" }
-        );
+import { AssetsManagerWeb, Texture2D } from "@cobbfan9/asset-studio-web";
 
-        const images: ImageType[] = [];
+export default async function openBundle(bundle: ArrayBuffer, name: string): Promise<ImageType[]> {
+    const assetsManager = new AssetsManagerWeb();
 
-        worker.onmessage = (e: MessageEvent<RequestEnvelopePayload>) => {
-            const { type, payload } = e.data
-            switch (type) {
-                case "init_done":
-                    worker.postMessage(new RequestEnvelope("images", null));
-                    break;
+    try {
+        await assetsManager.LoadFile(bundle, name);
 
-                case "images_done":
-                    images.push(...payload as ImageType[]);
+        let resp: ImageType[] = [];
 
-                    worker.terminate();
-                    resolve(images);
-                    break;
+        for (const obj of assetsManager.unityObjs.values()) {
+            if (obj.classID === 28) {
+                const texture = obj as Texture2D;
 
-                default:
-                    console.error(`Unknown bundle-worker type: ${type}`);
+                const img = await texture.Export();
+                if (img === null) continue;
+
+                resp.push({
+                    data: img,
+                    name: await texture.GetName(),
+                });
+
+                console.log("Exported image");
             }
         }
 
-        worker.onerror = (err) => {
-            worker.terminate();
-            reject(err);
-        };
-
-        worker.postMessage(new RequestEnvelope("init", { name: name, buffer: bundle.slice().buffer } satisfies InitPayload));
-    })
+        return resp;
+    } finally {
+        assetsManager.Dispose();
+        console.log("Disposed assetsManager");
+    }
 }

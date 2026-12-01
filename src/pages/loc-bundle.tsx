@@ -12,13 +12,16 @@ import DiffView from "../components/loc-bundle/diff-view";
 
 export default function LocBundle() {
     const [versions, setVersions] = useState<LocVersion[]>([]);
+    const [showAll, setShowAll] = useState(false);
+    const diffViewRef = useRef<HTMLDivElement>(null);
     let oldVerRef = useRef(getEmptyVersion());
     let newVerRef = useRef(getEmptyVersion());
     let locDiff = useRef<LocDiff>({
         inFile1Not2: {},
         inFile2Not1: {},
-        inBothButDiff: {}
-    })
+        inBothButDiff: {},
+        inVersionedButDiff: {},
+    });
 
     const diffListeners = useRef(new Set<() => void>());
     const subscribe = (cb: () => void) => {
@@ -59,13 +62,16 @@ export default function LocBundle() {
         Diff: locDiff,
         subscribe: subscribe,
         notify: notify,
-    }
-
-    const [showAll, setShowAll] = useState(false);
-
-    const showAllSetter = () => {
-        setShowAll(true);
     };
+
+    useEffect(() => {
+        if (!showAll) return;
+
+        diffViewRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    }, [showAll]);
 
     return (
         <LocBundleCtx.Provider value={ctx}>
@@ -78,18 +84,17 @@ export default function LocBundle() {
                 <Card>
                     <CardRow>
                         <Paragraph>
-                            This tool downloads and parses SWGoH localization bundles. Localization bundles are files that store all in-game text and enable translation across different languages.
+                            This tool downloads and parses SWGoH localization bundles. Localization bundles are files
+                            that store all in-game text and enable translation across different languages.
                         </Paragraph>
                     </CardRow>
                 </Card>
-                <VersionSelect onAdd={showAllSetter} />
+                <VersionSelect onAdd={() => setShowAll(true)} />
 
-                {showAll && (
-                    <DiffView />
-                )}
+                {showAll && <DiffView ref={diffViewRef} />}
             </Page>
         </LocBundleCtx.Provider>
-    )
+    );
 }
 
 const Paragraph = styled.p`

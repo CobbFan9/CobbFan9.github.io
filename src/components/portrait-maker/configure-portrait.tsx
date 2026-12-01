@@ -5,7 +5,7 @@ import { Alignment } from "../swgohPortrait";
 
 import { usePortraitMakerCtx } from "../../ts/portrait-maker/context";
 
-import { Card, CardRow } from "./card"
+import { Card, CardRow } from "./card";
 
 export default function ConfigurePortrait() {
     return (
@@ -14,7 +14,7 @@ export default function ConfigurePortrait() {
             <AlignmentSwitch />
             <GLSelect />
         </Card>
-    )
+    );
 }
 
 function AbilityAndRelic() {
@@ -43,7 +43,7 @@ function AbilityAndRelic() {
                 <AbilityOrRelic label="Relic:" startValue={0} onChange={updateRelic} />
             </InputContainer>
         </CardRow>
-    )
+    );
 }
 
 type AbilityOrRelicProps = {
@@ -59,7 +59,15 @@ function AbilityOrRelic({ label, startValue, onChange }: AbilityOrRelicProps) {
         <InputGroup>
             <label htmlFor={inputId}>{label}</label>
             <InputWrapper>
-                <input type="number" id={inputId} min="-999" max="999" defaultValue={startValue} onChange={(e) => onChange(Number(e.target.value))} onWheel={(e) => e.currentTarget.blur()} />
+                <input
+                    type="number"
+                    id={inputId}
+                    min="-999"
+                    max="999"
+                    defaultValue={startValue}
+                    onChange={(e) => onChange(Number(e.target.value))}
+                    onWheel={(e) => e.currentTarget.blur()}
+                />
             </InputWrapper>
         </InputGroup>
     );
@@ -102,7 +110,9 @@ const InputWrapper = styled.span`
         font-size: 16px;
         outline: none;
 
-        transition: border-color 0.2s, box-shadow 0.2s;
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
@@ -132,8 +142,16 @@ function AlignmentSwitch() {
         <CardRow>
             <AlignContainer>
                 <label htmlFor="align_switch">Alignment:</label>
-                <AlignSwitch type="range" min="0" max="2" defaultValue="1" step="1" 
-                $alignment={alignment} onChange={(e) => onChange(e)} id="align_switch" />
+                <AlignSwitch
+                    type="range"
+                    min="0"
+                    max="2"
+                    defaultValue="1"
+                    step="1"
+                    $alignment={alignment}
+                    onChange={(e) => onChange(e)}
+                    id="align_switch"
+                />
                 <AlignSwitchVals>
                     <span>Dark</span>
                     <span>Neutral</span>
@@ -141,7 +159,7 @@ function AlignmentSwitch() {
                 </AlignSwitchVals>
             </AlignContainer>
         </CardRow>
-    )
+    );
 }
 
 function convertAlignment(input: number) {
@@ -198,7 +216,7 @@ const AlignSwitch = styled.input<{ $alignment: number }>`
         border-radius: 50%;
 
         background: var(--thumb-color);
-        border: 2px solid rgba(255,255,255,0.15);
+        border: 2px solid rgba(255, 255, 255, 0.15);
 
         cursor: pointer;
 
@@ -214,7 +232,7 @@ const AlignSwitch = styled.input<{ $alignment: number }>`
         border-radius: 50%;
 
         background: var(--thumb-color);
-        border: 2px solid rgba(255,255,255,0.15);
+        border: 2px solid rgba(255, 255, 255, 0.15);
 
         cursor: pointer;
 
@@ -274,18 +292,10 @@ const AlignSwitch = styled.input<{ $alignment: number }>`
 
     &::-webkit-slider-thumb {
         background: ${({ $alignment }) =>
-        $alignment === 0
-            ? "#dc2626"
-            : $alignment === 2
-                ? "#2563eb"
-                : "var(--text-dark)"};
+            $alignment === 0 ? "#dc2626" : $alignment === 2 ? "#2563eb" : "var(--text-dark)"};
 
         animation: ${({ $alignment }) =>
-        $alignment === 0
-            ? "thumbPulseRed 4s infinite"
-            : $alignment === 2
-                ? "thumbPulseBlue 4s infinite"
-                : "none"};
+            $alignment === 0 ? "thumbPulseRed 4s infinite" : $alignment === 2 ? "thumbPulseBlue 4s infinite" : "none"};
     }
 `;
 
@@ -312,14 +322,19 @@ function GLSelect() {
     return (
         <CardRow>
             <GLContainer>
-                <GLButton type="checkbox" id="gl-checkbox" className="gl-checkbox-button" onChange={(e) => onChange(e)} />
+                <GLButton
+                    type="checkbox"
+                    id="gl-checkbox"
+                    className="gl-checkbox-button"
+                    onChange={(e) => onChange(e)}
+                />
                 <GLCheckboxLabel htmlFor="gl-checkbox" className="gl-checkbox-label common-button">
                     <CheckBoxText className="checkbox-text">GL?</CheckBoxText>
                     <Checkmark className="checkbox-checkmark">&#10003;</Checkmark>
                 </GLCheckboxLabel>
             </GLContainer>
         </CardRow>
-    )
+    );
 }
 
 const CheckBoxText = styled.span`
@@ -345,13 +360,13 @@ const GLButton = styled.input`
     }
 
     &:checked + label {
-        background-color: #D4AF37;
+        background-color: #d4af37;
         animation: pulseGL 6s infinite;
     }
 
     @keyframes pulseGL {
         0% {
-            box-shadow: 0 0 14px 6px #FFD700;
+            box-shadow: 0 0 14px 6px #ffd700;
         }
 
         50% {
@@ -359,7 +374,7 @@ const GLButton = styled.input`
         }
 
         100% {
-            box-shadow: 0 0 14px 6px #FFD700;
+            box-shadow: 0 0 14px 6px #ffd700;
         }
     }
 `;

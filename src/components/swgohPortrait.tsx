@@ -16,7 +16,7 @@ export type SwgohPortraitOpts = {
     zoom: number;
     offsetX: number;
     offsetY: number;
-}
+};
 
 export enum Alignment {
     Neutral,
@@ -37,14 +37,21 @@ export default function SwgohPortrait({ opts, onReady }: SwgohPortraitPrefs) {
         opts.omis,
         opts.zoom,
         opts.offsetX,
-        opts.offsetY
+        opts.offsetY,
     ]);
 
     return (
         <CollectionChar>
             <CharacterPortrait>
                 <CharacterPortrait__Primary>
-                    <Image imageUrl={opts.imageUrl} isGL={opts.isGL} alignment={opts.alignment} offsetX={opts.offsetX} offsetY={opts.offsetY} zoom={opts.zoom} />
+                    <Image
+                        imageUrl={opts.imageUrl}
+                        isGL={opts.isGL}
+                        alignment={opts.alignment}
+                        offsetX={opts.offsetX}
+                        offsetY={opts.offsetY}
+                        zoom={opts.zoom}
+                    />
                     <ZetaOmi zetas={opts.zetas} omis={opts.omis} />
                     <RelicBadge relic={opts.relic} alignment={opts.alignment} isGL={opts.isGL} />
                     <Frame alignment={opts.alignment} />
@@ -52,7 +59,7 @@ export default function SwgohPortrait({ opts, onReady }: SwgohPortraitPrefs) {
             </CharacterPortrait>
             <Stars />
         </CollectionChar>
-    )
+    );
 }
 
 interface ZetaOmiPrefs {
@@ -63,14 +70,10 @@ interface ZetaOmiPrefs {
 function ZetaOmi({ zetas, omis }: ZetaOmiPrefs) {
     return (
         <>
-            {zetas !== 0 && (
-                <CharacterPortrait__Zeta>{zetas}</CharacterPortrait__Zeta>
-            )}
-            {omis !== 0 && (
-                <CharacterPortrait__Omi>{omis}</CharacterPortrait__Omi>
-            )}
+            {zetas !== 0 && <CharacterPortrait__Zeta>{zetas}</CharacterPortrait__Zeta>}
+            {omis !== 0 && <CharacterPortrait__Omi>{omis}</CharacterPortrait__Omi>}
         </>
-    )
+    );
 }
 
 interface ImagePrefs {
@@ -88,26 +91,26 @@ function Image({ imageUrl, isGL, alignment, zoom, offsetX, offsetY }: ImagePrefs
             <CharacterPortrait__ImageFrame className="character-portrait__image-frame-is-galactic-legend">
                 <CharacterPortrait__Image src={imageUrl} $zoom={zoom} $offsetX={offsetX} $offsetY={offsetY} />
             </CharacterPortrait__ImageFrame>
-        )
+        );
     } else {
         if (alignment === Alignment.Neutral) {
             return (
                 <CharacterPortrait__ImageFrame>
                     <CharacterPortrait__Image src={imageUrl} $zoom={zoom} $offsetX={offsetX} $offsetY={offsetY} />
                 </CharacterPortrait__ImageFrame>
-            )
+            );
         } else if (alignment === Alignment.Darkside) {
             return (
                 <CharacterPortrait__ImageFrame className="character-portrait__image-frame-alignment-2">
                     <CharacterPortrait__Image src={imageUrl} $zoom={zoom} $offsetX={offsetX} $offsetY={offsetY} />
                 </CharacterPortrait__ImageFrame>
-            )
+            );
         } else {
             return (
                 <CharacterPortrait__ImageFrame className="character-portrait__image-frame-alignment-3">
                     <CharacterPortrait__Image src={imageUrl} $zoom={zoom} $offsetX={offsetX} $offsetY={offsetY} />
                 </CharacterPortrait__ImageFrame>
-            )
+            );
         }
     }
 }
@@ -122,21 +125,29 @@ function RelicBadge({ relic, alignment, isGL }: RelicBadgePrefs) {
     if (relic != 0) {
         if (isGL) {
             return (
-                <CharacterPortrait__RelicBadge $image="/portraitMakerImages/GL_relic_middle.webp">{relic}</CharacterPortrait__RelicBadge>
-            )
+                <CharacterPortrait__RelicBadge $image="/portraitMakerImages/GL_relic_middle.webp">
+                    {relic}
+                </CharacterPortrait__RelicBadge>
+            );
         } else {
             if (alignment === Alignment.Neutral) {
                 return (
-                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/NL_relic_middle.webp">{relic}</CharacterPortrait__RelicBadge>
-                )
+                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/NL_relic_middle.webp">
+                        {relic}
+                    </CharacterPortrait__RelicBadge>
+                );
             } else if (alignment === Alignment.Darkside) {
                 return (
-                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/DS_relic_middle.webp">{relic}</CharacterPortrait__RelicBadge>
-                )
+                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/DS_relic_middle.webp">
+                        {relic}
+                    </CharacterPortrait__RelicBadge>
+                );
             } else {
                 return (
-                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/LS_relic_middle.webp">{relic}</CharacterPortrait__RelicBadge>
-                )
+                    <CharacterPortrait__RelicBadge $image="/portraitMakerImages/LS_relic_middle.webp">
+                        {relic}
+                    </CharacterPortrait__RelicBadge>
+                );
             }
         }
     }
@@ -153,21 +164,21 @@ function Frame({ alignment }: FramePrefs) {
                 <CharacterPortrait__RFrame $image="/portraitMakerImages/NL_relic.webp" />
                 <CharacterPortrait__RFrame_Right $image="/portraitMakerImages/NL_relic.webp" />
             </>
-        )
+        );
     } else if (alignment === Alignment.Darkside) {
         return (
             <>
                 <CharacterPortrait__RFrame $image="/portraitMakerImages/DS_relic.webp" />
                 <CharacterPortrait__RFrame_Right $image="/portraitMakerImages/DS_relic.webp" />
             </>
-        )
+        );
     } else {
         return (
             <>
                 <CharacterPortrait__RFrame $image="/portraitMakerImages/LS_relic.webp" />
                 <CharacterPortrait__RFrame_Right $image="/portraitMakerImages/LS_relic.webp" />
             </>
-        )
+        );
     }
 }
 
@@ -184,11 +195,11 @@ function Stars() {
                 <CharacterPortrait__Star />
             </CharacterPortrait__Stars>
         </CharacterPortrait__Footer>
-    )
+    );
 }
 
 const CollectionChar = styled.div`
-    font-family: 'TradeGothic', sans-serif;
+    font-family: "TradeGothic", sans-serif;
 
     * {
         font-family: inherit;
@@ -257,10 +268,8 @@ const CharacterPortrait__Image = styled.img<{
     height: 100%;
     object-fit: cover;
 
-    transform:
-        translate(${({ $offsetX }) => $offsetX}px,
-                  ${({ $offsetY }) => $offsetY}px)
-        scale(${({ $zoom = 0 }) => 1 + $zoom / 100})
+    transform: translate(${({ $offsetX }) => $offsetX}px, ${({ $offsetY }) => $offsetY}px)
+        scale(${({ $zoom = 0 }) => 1 + $zoom / 100});
 `;
 
 const CharacterPortrait__Zeta = styled.div`
@@ -281,11 +290,11 @@ const CharacterPortrait__Zeta = styled.div`
     font-size: 12px;
     font-weight: 700;
     text-shadow:
-        -1px  0   0 #7028c9,
-         1px  0   0 #7028c9,
-         0   -1px 0 #7028c9,
-         0    1px 0 #7028c9,
-         0    2px 1px rgba(0, 0, 0, 0.75);
+        -1px 0 0 #7028c9,
+        1px 0 0 #7028c9,
+        0 -1px 0 #7028c9,
+        0 1px 0 #7028c9,
+        0 2px 1px rgba(0, 0, 0, 0.75);
 `;
 
 const CharacterPortrait__Omi = styled.div`
@@ -306,11 +315,11 @@ const CharacterPortrait__Omi = styled.div`
     font-size: 12px;
     font-weight: 700;
     text-shadow:
-        -1px  0   0 #000,
-         1px  0   0 #000,
-         0   -1px 0 #000,
-         0    1px 0 #000,
-         0    2px 1px rgba(0, 0, 0, 0.8);
+        -1px 0 0 #000,
+        1px 0 0 #000,
+        0 -1px 0 #000,
+        0 1px 0 #000,
+        0 2px 1px rgba(0, 0, 0, 0.8);
 `;
 
 const CharacterPortrait__RelicBadge = styled.div<{ $image: string }>`
@@ -350,11 +359,11 @@ const CharacterPortrait__RelicBadge = styled.div<{ $image: string }>`
         -1px -1px 0 #000,
         0px -1px 0 #000,
         1px -1px 0 #000,
-        -1px  0px 0 #000,
-        1px  0px 0 #000,
-        -1px  1px 0 #000,
-        0px  1px 0 #000,
-        1px  1px 0 #000;
+        -1px 0px 0 #000,
+        1px 0px 0 #000,
+        -1px 1px 0 #000,
+        0px 1px 0 #000,
+        1px 1px 0 #000;
 `;
 
 const CharacterPortrait__RFrame = styled.div<{ $image: string }>`
@@ -382,7 +391,7 @@ const CharacterPortrait__RFrame_Right = styled.div<{ $image: string }>`
 `;
 
 const CharacterPortrait__Footer = styled.div`
-    margin-top: .25rem;
+    margin-top: 0.25rem;
     position: relative;
     height: 14px;
 `;

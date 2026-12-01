@@ -12,8 +12,8 @@ export default function Discord() {
 }
 
 const DiscordContainer = styled.a`
-    background-color: #5865F2;
-    align-items: center; 
+    background-color: #5865f2;
+    align-items: center;
     gap: 9px;
     display: inline-flex;
     cursor: pointer;
@@ -23,15 +23,17 @@ const DiscordContainer = styled.a`
     border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
-    transition: box-shadow 0.3s, background-color 0.3s;
-`
+    transition:
+        box-shadow 0.3s,
+        background-color 0.3s;
+`;
 
 const DiscordImg = styled.img`
-    width: 20px; 
+    width: 20px;
     height: 20px;
-`
+`;
 
 const DiscordText = styled.p`
     color: white !important;
     margin-bottom: 0px !important;
-`
+`;

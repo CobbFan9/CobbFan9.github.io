@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
@@ -17,7 +17,7 @@ export default function GacOption() {
         function setCrystal() {
             const profit = gacLeaguesMap[selectedGacLeague] ?? 0;
 
-            ctx.SetCrystalsCounted(prev => ({
+            ctx.SetCrystalsCounted((prev) => ({
                 ...prev,
                 "Gac_GAC Rewards": profit,
             }));
@@ -54,11 +54,21 @@ export default function GacOption() {
             <CardHeader>
                 <h2 style={{ marginBottom: "0px", marginTop: "0px" }}>Grand Arena</h2>
                 <p style={{ marginBottom: "0px", marginTop: "5px" }}>What GAC league are you?</p>
-                <p style={{ marginBottom: "0px", marginTop: "5px" }}>Note: your profit is assuming 5 wins 4 losses per month</p>
+                <p style={{ marginBottom: "0px", marginTop: "5px" }}>
+                    Note: your profit is assuming 5 wins 4 losses per month
+                </p>
             </CardHeader>
             <CardRow>
-                <select id="gacLeagueSelector" value={selectedGacLeague} onChange={onGacLeagueSelectorChange} className="common-button truncate-select" style={{ marginTop: "0px" }}>
-                    <option key="gacLeagueSelectorDefault" value="-1">Select GAC League</option>
+                <select
+                    id="gacLeagueSelector"
+                    value={selectedGacLeague}
+                    onChange={onGacLeagueSelectorChange}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "0px" }}
+                >
+                    <option key="gacLeagueSelectorDefault" value="-1">
+                        Select GAC League
+                    </option>
                     {Object.entries(gacLeaguesMap).map(([league, payout]) => (
                         <option key={`gacLeagueSelector_${league}`} value={league}>
                             {`${league} (${Math.floor(payout).toLocaleString()} crystals)`}
@@ -67,5 +77,5 @@ export default function GacOption() {
                 </select>
             </CardRow>
         </CollapsibleCard>
-    )
+    );
 }

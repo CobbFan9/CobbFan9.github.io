@@ -9,7 +9,7 @@ export default function LoadingAssets() {
         setSeconds(0);
 
         const interval = setInterval(() => {
-            setSeconds(prev => prev + 1);
+            setSeconds((prev) => prev + 1);
         }, 1000);
 
         return () => clearInterval(interval);
@@ -24,13 +24,9 @@ export default function LoadingAssets() {
                     <CardRow>
                         <Title>Loading assets</Title>
 
-                        <Subtitle>
-                            Fetching your data. This may take a moment...
-                        </Subtitle>
+                        <Subtitle>Fetching your data. This may take a moment...</Subtitle>
 
-                        <Timer>
-                            {formatTime(seconds)}
-                        </Timer>
+                        <Timer>{formatTime(seconds)}</Timer>
                     </CardRow>
                 </Card>
             </Modal>

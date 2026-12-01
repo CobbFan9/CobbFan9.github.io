@@ -8,17 +8,17 @@ export default function MovePanel() {
     const ctx = usePortraitMakerCtx();
 
     function changeZoom(amount: number) {
-        ctx.setZoom(prev => prev + amount);
+        ctx.setZoom((prev) => prev + amount);
         ctx.notify();
     }
 
     function changeX(amount: number) {
-        ctx.setOffsetX(prev => prev + amount);
+        ctx.setOffsetX((prev) => prev + amount);
         ctx.notify();
     }
 
     function changeY(amount: number) {
-        ctx.setOffsetY(prev => prev + amount);
+        ctx.setOffsetY((prev) => prev + amount);
         ctx.notify();
     }
 
@@ -33,19 +33,33 @@ export default function MovePanel() {
         <Card>
             <CardRow>
                 <ZoomContainer>
-                    <ZoomItem className="common-button" onClick={() => changeZoom(5)}>In</ZoomItem>
-                    <ZoomItem className="common-button" onClick={() => changeZoom(-5)}>Out</ZoomItem>
+                    <ZoomItem className="common-button" onClick={() => changeZoom(5)}>
+                        In
+                    </ZoomItem>
+                    <ZoomItem className="common-button" onClick={() => changeZoom(-5)}>
+                        Out
+                    </ZoomItem>
                 </ZoomContainer>
                 <GridContainer>
-                    <GridItem id="upButton" className="common-button" onClick={() => changeY(-3)}>Up</GridItem>
-                    <GridItem id="downButton" className="common-button" onClick={() => changeY(3)}>Down</GridItem>
-                    <GridItem id="leftButton" className="common-button" onClick={() => changeX(-3)}>Left</GridItem>
-                    <GridItem id="rightButton" className="common-button" onClick={() => changeX(3)}>Right</GridItem>
+                    <GridItem id="upButton" className="common-button" onClick={() => changeY(-3)}>
+                        Up
+                    </GridItem>
+                    <GridItem id="downButton" className="common-button" onClick={() => changeY(3)}>
+                        Down
+                    </GridItem>
+                    <GridItem id="leftButton" className="common-button" onClick={() => changeX(-3)}>
+                        Left
+                    </GridItem>
+                    <GridItem id="rightButton" className="common-button" onClick={() => changeX(3)}>
+                        Right
+                    </GridItem>
                 </GridContainer>
-                <Reset className="common-button" onClick={() => reset()}>Reset</Reset>
+                <Reset className="common-button" onClick={() => reset()}>
+                    Reset
+                </Reset>
             </CardRow>
         </Card>
-    )
+    );
 }
 
 const GridContainer = styled.div`

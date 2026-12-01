@@ -25,7 +25,7 @@ export default function AssetExtractorWeb() {
         }
 
         getAV();
-    }, [onClickGithubVersion])
+    }, [onClickGithubVersion]);
 
     return (
         <Page>
@@ -37,10 +37,21 @@ export default function AssetExtractorWeb() {
             <Card>
                 <CardRow>
                     <Paragraph>
-                        Asset Extractor Web is a tool to download and extract SWGoH assets from the browser. Yes, everything is done inside the browser.<br />
+                        Asset Extractor Web is a tool to download and extract SWGoH assets from the browser. Yes,
+                        everything is done inside the browser.
+                        <br />
                         This is made possible by
-                        <br /><a href="https://www.npmjs.com/package/@cobbfan9/asset-studio-web" target="_blank" rel="noopener noreferrer">https://www.npmjs.com/package/@cobbfan9/asset-studio-web</a><br />
-                        The reason it needs an NPM package is because the Unity bundle extraction is browser side. I spent way too much time making it browser side.
+                        <br />
+                        <a
+                            href="https://www.npmjs.com/package/@cobbfan9/asset-studio-web"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            https://www.npmjs.com/package/@cobbfan9/asset-studio-web
+                        </a>
+                        <br />
+                        The reason it needs an NPM package is because the Unity bundle extraction is browser side. I
+                        spent way too much time making it browser side.
                     </Paragraph>
                 </CardRow>
             </Card>
@@ -52,31 +63,41 @@ export default function AssetExtractorWeb() {
                 </CardRow>
                 <CardRow>
                     <InputRow>
-                        <VersionInput type="text" placeholder="" onChange={(e) => setAssetVersion(e.target.value)} value={assetVersion} />
-                        <HelpBtn text={`SWGoH assetVersion, you can obtain it from Comlink, or press the "Get Github Version" button`} />
+                        <VersionInput
+                            type="text"
+                            placeholder=""
+                            onChange={(e) => setAssetVersion(e.target.value)}
+                            value={assetVersion}
+                        />
+                        <HelpBtn
+                            text={`SWGoH assetVersion, you can obtain it from Comlink, or press the "Get Github Version" button`}
+                        />
                     </InputRow>
                 </CardRow>
                 <CardRow>
                     <VersionRow>
-                        <button className="common-button" onClick={() => setShowManifest(true)} >Submit</button>
-                        <button className="common-button" onClick={() => setOnClickGithubVersion(onClickGithubVersion + 1)} >Get Github Version</button>
+                        <button className="common-button" onClick={() => setShowManifest(true)}>
+                            Submit
+                        </button>
+                        <button
+                            className="common-button"
+                            onClick={() => setOnClickGithubVersion(onClickGithubVersion + 1)}
+                        >
+                            Get Github Version
+                        </button>
                     </VersionRow>
                 </CardRow>
             </Card>
 
-            {showManifest && (
-                <Manifest setSelectedAssetName={setSelectedAsset} assetVersion={assetVersion} />
-            )}
+            {showManifest && <Manifest setSelectedAssetName={setSelectedAsset} assetVersion={assetVersion} />}
 
             {selectedAsset && (
                 <AssetViewer assetVersion={assetVersion} assetName={selectedAsset} setLoading={setShowLoading} />
             )}
 
-            {showLoading && (
-                <LoadingAssets />
-            )}
+            {showLoading && <LoadingAssets />}
         </Page>
-    )
+    );
 }
 
 const Paragraph = styled.p`
@@ -114,7 +135,9 @@ const VersionInput = styled.input`
     font-size: 16px;
     outline: none;
 
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
     margin: 0px 0;

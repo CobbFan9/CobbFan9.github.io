@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 
 import type { AppCardModel } from "../components/applist";
@@ -50,9 +49,8 @@ export default function SWGoHUpdates() {
                 <CardHeader>
                     <h2>SWGoH Updates</h2>
                     <Intro>
-                        SWGoH Updates provides near real-time datamines of
-                        Star Wars: Galaxy of Heroes, delivering game updates
-                        and discoveries directly to Discord channels.
+                        SWGoH Updates provides near real-time datamines of Star Wars: Galaxy of Heroes, delivering game
+                        updates and discoveries directly to Discord channels.
                     </Intro>
                 </CardHeader>
             </UpdatesCard>
@@ -78,10 +76,7 @@ export default function SWGoHUpdates() {
             <UpdatesCard>
                 <CardHeader>
                     <h3>Join the Community</h3>
-                    <p>
-                        Want to see these tools in action? We'd be
-                        very glad to have you join our Discord server!
-                    </p>
+                    <p>Want to see these tools in action? We'd be very glad to have you join our Discord server!</p>
                     <Discord />
                 </CardHeader>
             </UpdatesCard>
@@ -89,10 +84,7 @@ export default function SWGoHUpdates() {
             <UpdatesCard>
                 <CardHeader>
                     <h3>Available Tools</h3>
-                    <p>
-                        We also provide several useful SWGoH-related
-                        tools directly on this site.
-                    </p>
+                    <p>We also provide several useful SWGoH-related tools directly on this site.</p>
                 </CardHeader>
 
                 <AppList cards={cards} cardHeight="200px" />
@@ -130,14 +122,17 @@ const UpdatesCard = styled.div`
     color: var(--text-dark);
     line-height: 1.7;
 
-    transition: box-shadow 0.2s, border-color 0.2s;
+    transition:
+        box-shadow 0.2s,
+        border-color 0.2s;
 
     &:hover {
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
         border-color: var(--border-hover-dark);
     }
 
-    h2, h3 {
+    h2,
+    h3 {
         margin: 0;
         color: var(--text-dark);
     }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styled from "styled-components";
 
 import { Card, CardRow } from "./page";
@@ -15,42 +15,51 @@ export interface AssetViewerPrefs {
 }
 
 export default function AssetViewer({ assetVersion, assetName, setLoading }: AssetViewerPrefs) {
-    const [assetBundle, setAssetBundle] = useState<Uint8Array | null>(null);
     const [imageList, setImageList] = useState<ImageType[]>([]);
     const [selectedImage, setSelectedImage] = useState<ImageType | null>(null);
+    const assetViewerRef = useRef<HTMLDivElement>(null);
+    const lastLoadedAsset = useRef<string | null>(null);
 
     useEffect(() => {
-        async function loadBundle() {
-            setAssetBundle(await getBundle(assetVersion, assetName));
-        }
+        const currentAsset = `${assetVersion}_${assetName}`;
+        if (lastLoadedAsset.current === currentAsset) return;
+        lastLoadedAsset.current = currentAsset;
 
-        loadBundle();
-
-        setSelectedImage(null);
-    }, [assetVersion, assetName]);
-
-    useEffect(() => {
         async function loadImages() {
-            if (assetBundle === null) {
-                console.warn("Tried to load images in image useEffect with null bundle");
-            } else {
-                setLoading(true);
+            setLoading(true);
+            setImageList([]);
+            setSelectedImage(null);
 
-                const images = await openBundle(assetBundle, assetName);
+            try {
+                const start = performance.now();
+
+                const bundle = await getBundle(assetVersion, assetName);
+                const images = await openBundle(bundle, assetName);
                 setImageList(images);
-
                 setLoading(false);
+
+                const elapsed = performance.now() - start;
+                console.log(`Took ${(elapsed / 1000).toFixed(2)}s to extract a bundle`);
+
+                requestAnimationFrame(() => {
+                    assetViewerRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                    });
+                });
+            } catch (err) {
+                console.error("Failed to load asset bundle:", err);
             }
         }
 
         loadImages();
-    }, [assetBundle]);
+    }, [assetVersion, assetName, setLoading]);
 
     return (
         <>
-            <Card>
+            <Card ref={assetViewerRef}>
                 <CardRow>
-                    {(imageList.length > 0) ? (
+                    {imageList.length > 0 ? (
                         <ImageGrid>
                             {imageList.map((item, key) => (
                                 <ThumbButton key={`${item.name}_${key}`} onClick={() => setSelectedImage(item)}>
@@ -68,19 +77,21 @@ export default function AssetViewer({ assetVersion, assetName, setLoading }: Ass
             {selectedImage && (
                 <Modal onClose={() => setSelectedImage(null)}>
                     <FullImage src={selectedImage.data} />
-                    <p style={{ color: "var(--text-dark)", textAlign: "center" }}>
-                        {selectedImage.name}
-                    </p>
+                    <p style={{ color: "var(--text-dark)", textAlign: "center" }}>{selectedImage.name}</p>
                     <div style={{ display: "flex", justifyContent: "center" }}>
-                        <a href={selectedImage.data} download={`${selectedImage.name}.png`}
-                            className="common-button" style={{ textDecoration: "none" }}>
+                        <a
+                            href={selectedImage.data}
+                            download={`${selectedImage.name}.png`}
+                            className="common-button"
+                            style={{ textDecoration: "none" }}
+                        >
                             Download PNG
                         </a>
                     </div>
                 </Modal>
             )}
         </>
-    )
+    );
 }
 
 const ImageGrid = styled.div`

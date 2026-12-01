@@ -49,7 +49,7 @@ export default class LocalStorageManager {
     private newSession(): ICalcSaveData {
         return {
             Version: 1,
-        }
+        };
     }
 
     public SaveSession() {

@@ -17,7 +17,7 @@ export default function Renderer() {
                 )}
             </RenderContainer>
         </RenderContainerParent>
-    )
+    );
 }
 
 const RenderContainerParent = styled.div`
@@ -26,14 +26,14 @@ const RenderContainerParent = styled.div`
 
 const RenderContainer = styled.div<{ $visible: boolean }>`
     position: absolute;
-    left:-9999px;
-    top:-9999px;
+    left: -9999px;
+    top: -9999px;
 
     ${({ $visible }) =>
         $visible &&
         css`
-        position: relative;
-        left: 0px;
-        top: 0px;
-    `}
+            position: relative;
+            left: 0px;
+            top: 0px;
+        `}
 `;

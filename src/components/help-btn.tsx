@@ -15,10 +15,12 @@ export default function HelpBtn({ text }: HelpBtnPrefs) {
 
     return (
         <HelpWrapper onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-            <HelpBtnInner type="button" tabIndex={0} onClick={toggle}>?</HelpBtnInner>
+            <HelpBtnInner type="button" tabIndex={0} onClick={toggle}>
+                ?
+            </HelpBtnInner>
             {open && <HelpTooltip>{text}</HelpTooltip>}
         </HelpWrapper>
-    )
+    );
 }
 
 const HelpBtnInner = styled.button`
@@ -36,7 +38,10 @@ const HelpBtnInner = styled.button`
     font-size: 14px;
     cursor: pointer;
     padding: 0;
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        box-shadow 0.2s;
 
     &:hover,
     &:focus {

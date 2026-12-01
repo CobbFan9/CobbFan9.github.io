@@ -38,15 +38,23 @@ export default function Export() {
             <Card>
                 <CardRow>
                     <Container>
-                        <ContainerItem className="common-button" onClick={() => exportPC()}>Export for PC</ContainerItem>
-                        <ContainerItem className="common-button" onClick={() => exportMobile()}>Export for Mobile</ContainerItem>
+                        <ContainerItem className="common-button" onClick={() => exportPC()}>
+                            Export for PC
+                        </ContainerItem>
+                        <ContainerItem className="common-button" onClick={() => exportMobile()}>
+                            Export for Mobile
+                        </ContainerItem>
                     </Container>
                 </CardRow>
             </Card>
             {displayMobileExport && (
                 <Card>
                     <CardRow>
-                        <p style={{ color: "var(--text-dark)" }}>Tap and hold, then click Save Image<br />Note: if you edit the image after opening this window, hit Mobile Export again</p>
+                        <p style={{ color: "var(--text-dark)" }}>
+                            Tap and hold, then click Save Image
+                            <br />
+                            Note: if you edit the image after opening this window, hit Mobile Export again
+                        </p>
                     </CardRow>
                     <CardRow>
                         <img src={mobileExportLink} style={{ maxWidth: "100%" }} />
@@ -54,7 +62,7 @@ export default function Export() {
                 </Card>
             )}
         </>
-    )
+    );
 }
 
 const Container = styled.div`
@@ -78,9 +86,7 @@ async function pngToWebp(pngUrl: string, quality = 0.9): Promise<string> {
 
     await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
-        img.onerror = () => reject(
-            new Error("Failed to load PNG")
-        );
+        img.onerror = () => reject(new Error("Failed to load PNG"));
     });
 
     const canvas = document.createElement("canvas");

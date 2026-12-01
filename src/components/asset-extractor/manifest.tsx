@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import styled from "styled-components";
 
 import { Card, CardRow } from "./page";
@@ -13,40 +13,53 @@ export interface ManifestProps {
 export default function Manifest({ setSelectedAssetName, assetVersion }: ManifestProps) {
     const [manifestEntries, setManifestEntries] = useState<string[]>([]);
     const [searchTerm, setSearchTerm] = useState("");
+    const manifestRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         async function loadManifest() {
             const manifestTemp = await getManifest(assetVersion);
 
             setManifestEntries(manifestTemp);
+
+            requestAnimationFrame(() => {
+                manifestRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            });
         }
 
         loadManifest();
     }, [assetVersion]);
 
     const items = useMemo(() => {
-        return manifestEntries.filter(item =>
-            item.toLowerCase().includes(searchTerm.toLowerCase())
-        );
+        return manifestEntries.filter((item) => item.toLowerCase().includes(searchTerm.toLowerCase()));
     }, [manifestEntries, searchTerm]);
 
     return (
-        <Card>
+        <Card ref={manifestRef} style={{ scrollMarginTop: "80px" }}>
             <FullWidthRow>
                 <ContentArea>
-                    <h3 style={{color: "var(--text-dark)"}}>Select an asset to load:</h3>
+                    <h3 style={{ color: "var(--text-dark)" }}>Select an asset to load:</h3>
 
-                    <SearchInput type="text" placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                    <SearchInput
+                        type="text"
+                        placeholder="Search..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
 
                     <ListContainer>
                         {items.slice(0, 20).map((item, _) => (
-                            <ListRowButton key={item} onClick={() => setSelectedAssetName(item)}>{item}</ListRowButton>
+                            <ListRowButton key={item} onClick={() => setSelectedAssetName(item)}>
+                                {item}
+                            </ListRowButton>
                         ))}
                     </ListContainer>
                 </ContentArea>
             </FullWidthRow>
         </Card>
-    )
+    );
 }
 
 const ContentArea = styled.div`
@@ -85,7 +98,9 @@ const ListRowButton = styled.button`
     overflow-wrap: anywhere;
     word-break: break-word;
 
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
 
     &:hover {
         border-color: var(--border-hover-dark);

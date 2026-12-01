@@ -21,7 +21,7 @@ export type PageDefinition = {
     PageMainPath: string;
     PageAliasPaths: string[];
     PageMetaTags: React.ReactElement[];
-}
+};
 
 const SiteLink = __APP_URL__;
 const FaviconLink = SiteLink + "/favicon.ico";
@@ -66,7 +66,11 @@ export const Pages: PageDefinition[] = [
         PageAliasPaths: [],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("SWGoH Updates - Automatic Star Wars: Galaxy of Heroes Datamines", "SWGoH Updates", "/swgoh-updates"),
+            ...GenPageMetaTags(
+                "SWGoH Updates - Automatic Star Wars: Galaxy of Heroes Datamines",
+                "SWGoH Updates",
+                "/swgoh-updates",
+            ),
         ],
     },
     {
@@ -77,7 +81,11 @@ export const Pages: PageDefinition[] = [
         PageAliasPaths: [],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("Star Wars: Galaxy of Heroes Portrait Maker", "SWGoH Portrait Maker", "/swgoh-portrait-maker"),
+            ...GenPageMetaTags(
+                "Star Wars: Galaxy of Heroes Portrait Maker",
+                "SWGoH Portrait Maker",
+                "/swgoh-portrait-maker",
+            ),
         ],
     },
     {
@@ -85,12 +93,14 @@ export const Pages: PageDefinition[] = [
         PageTitle: `SWGoH Loc Bundle Formatter - ${SiteShortLink}`,
         PageElement: LocBundle,
         PageMainPath: "/loc-bundle-format",
-        PageAliasPaths: [
-            "/swgoh-updates/loc-bundle-format"
-        ],
+        PageAliasPaths: ["/swgoh-updates/loc-bundle-format"],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("Star Wars: Galaxy of Heroes Loc Bundle Formatter", "SWGoH Loc Bundle Formatter", "/loc-bundle-format"),
+            ...GenPageMetaTags(
+                "Star Wars: Galaxy of Heroes Loc Bundle Formatter",
+                "SWGoH Loc Bundle Formatter",
+                "/loc-bundle-format",
+            ),
         ],
     },
     {
@@ -112,7 +122,11 @@ export const Pages: PageDefinition[] = [
         PageAliasPaths: [],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("Star Wars: Galaxy of Heroes Web based Asset Extractor", "Asset Extractor Web", "/asset-extractor-web"),
+            ...GenPageMetaTags(
+                "Star Wars: Galaxy of Heroes Web based Asset Extractor",
+                "Asset Extractor Web",
+                "/asset-extractor-web",
+            ),
         ],
     },
     {
@@ -120,15 +134,15 @@ export const Pages: PageDefinition[] = [
         PageTitle: `Update Frequency - ${SiteShortLink}`,
         PageElement: UpdateFreqPage,
         PageMainPath: "/update-frequency",
-        PageAliasPaths: [
-            "/update-freq",
-            "/swgoh-updates/update-frequency",
-            "/swgoh-updates/update-freq",
-        ],
+        PageAliasPaths: ["/update-freq", "/swgoh-updates/update-frequency", "/swgoh-updates/update-freq"],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("Star Wars: Galaxy of Heroes Update Frequency grapher", "Update Frequency", "/update-frequency"),
-        ]
+            ...GenPageMetaTags(
+                "Star Wars: Galaxy of Heroes Update Frequency grapher",
+                "Update Frequency",
+                "/update-frequency",
+            ),
+        ],
     },
     {
         PageName: "SWGoH Calculators",
@@ -149,7 +163,11 @@ export const Pages: PageDefinition[] = [
         PageAliasPaths: [],
         PageMetaTags: [
             ...defaultMeta,
-            ...GenPageMetaTags("Star Wars: Galaxy of Heroes Crystal Calculator", "SWGoH Crystal Calculator", "/calc/crystal"),
+            ...GenPageMetaTags(
+                "Star Wars: Galaxy of Heroes Crystal Calculator",
+                "SWGoH Crystal Calculator",
+                "/calc/crystal",
+            ),
         ],
     },
     {
@@ -179,9 +197,7 @@ export const Pages: PageDefinition[] = [
         PageTitle: `404 - ${SiteShortLink}`,
         PageElement: NotFound,
         PageMainPath: "*",
-        PageAliasPaths: [
-            "/404"
-        ],
+        PageAliasPaths: ["/404"],
         PageMetaTags: [
             <meta key="charset" charSet="UTF-8" />,
             <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1" />,
@@ -210,5 +226,5 @@ function GenPageMetaTags(desc: string, pageName: string, pagePath: string): Reac
         <meta key="twitter-title" name="twitter:title" content={`${pageName} - ${SiteShortLink}`} />,
         <meta key="twitter-desc" name="twitter:description" content={`${SiteShortLink} - ${desc}`} />,
         <meta key="twitter-image" name="twitter:image" content={`${FaviconPng}`} />,
-    ]
+    ];
 }

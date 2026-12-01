@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
@@ -23,12 +23,12 @@ export default function AbOption() {
 
         loadLocalStorage();
         setReady(true);
-    }, [])
+    }, []);
 
     useEffect(() => {
         function setLocalStorage(dothF: string, paw: string) {
-            ctx.LocalStorageManager.data.SelectedDothF = dothF
-            ctx.LocalStorageManager.data.SelectedPaw = paw
+            ctx.LocalStorageManager.data.SelectedDothF = dothF;
+            ctx.LocalStorageManager.data.SelectedPaw = paw;
             ctx.LocalStorageManager.SaveSession();
         }
 
@@ -38,9 +38,9 @@ export default function AbOption() {
                 if (payout === undefined) {
                     console.error(`Missing dothf define: ${selectedDothF}`);
                 } else {
-                    ctx.SetCrystalsCounted(prev => ({
+                    ctx.SetCrystalsCounted((prev) => ({
                         ...prev,
-                        "AB_Dual of the Fates": payout / 30
+                        "AB_Dual of the Fates": payout / 30,
                     }));
                 }
             }
@@ -50,9 +50,9 @@ export default function AbOption() {
                 if (payout === undefined) {
                     console.error(`Missing paw define: ${selectedPaw}`);
                 } else {
-                    ctx.SetCrystalsCounted(prev => ({
+                    ctx.SetCrystalsCounted((prev) => ({
                         ...prev,
-                        "AB_Peridia Patrol": payout / 30
+                        "AB_Peridia Patrol": payout / 30,
                     }));
                 }
             }
@@ -61,7 +61,7 @@ export default function AbOption() {
         if (!ready) return;
         setABs();
         setLocalStorage(selectedDothF, selectedPaw);
-    }, [selectedDothF, selectedPaw, ready])
+    }, [selectedDothF, selectedPaw, ready]);
 
     function onDothFSelect(e: React.ChangeEvent<HTMLSelectElement>) {
         setSelectedDotF(e.target.value);
@@ -75,14 +75,24 @@ export default function AbOption() {
         <CollapsibleCard title="Assault Battles">
             <CardHeader>
                 <h2 style={{ marginBottom: "0px", marginTop: "0px" }}>Assault Battles</h2>
-                <p style={{ marginBottom: "0px", marginTop: "5px" }}>What rewards do you get from select Assault Battles?</p>
+                <p style={{ marginBottom: "0px", marginTop: "5px" }}>
+                    What rewards do you get from select Assault Battles?
+                </p>
             </CardHeader>
 
             <CardRow>
                 <SelectorSizeSetter>
                     <h3 style={{ marginBottom: "0px", marginTop: "5px" }}>Dual of the Fates</h3>
-                    <select id="dothFSelector" value={selectedDothF} onChange={onDothFSelect} className="common-button truncate-select" style={{ marginTop: "7px" }}>
-                        <option key="dothFSelectorDefault" value="-1">Select Dual of the Fates rewards</option>
+                    <select
+                        id="dothFSelector"
+                        value={selectedDothF}
+                        onChange={onDothFSelect}
+                        className="common-button truncate-select"
+                        style={{ marginTop: "7px" }}
+                    >
+                        <option key="dothFSelectorDefault" value="-1">
+                            Select Dual of the Fates rewards
+                        </option>
                         {Object.entries(abMap).map(([level, payout]) => (
                             <option key={`dothFSelector_${level}`} value={level}>
                                 {`${level} (${payout} crystals)`}
@@ -91,8 +101,16 @@ export default function AbOption() {
                     </select>
 
                     <h3 style={{ marginBottom: "0px", marginTop: "20px" }}>Peridia Patrol</h3>
-                    <select id="pawelector" value={selectedPaw} onChange={onPawSelect} className="common-button truncate-select" style={{ marginTop: "7px" }}>
-                        <option key="pawSelectorDefault" value="-1">Select Peridia Patrol rewards</option>
+                    <select
+                        id="pawelector"
+                        value={selectedPaw}
+                        onChange={onPawSelect}
+                        className="common-button truncate-select"
+                        style={{ marginTop: "7px" }}
+                    >
+                        <option key="pawSelectorDefault" value="-1">
+                            Select Peridia Patrol rewards
+                        </option>
                         {Object.entries(abMap).map(([level, payout]) => (
                             <option key={`pawSelector_${level}`} value={level}>
                                 {`${level} (${payout} crystals)`}
@@ -102,7 +120,7 @@ export default function AbOption() {
                 </SelectorSizeSetter>
             </CardRow>
         </CollapsibleCard>
-    )
+    );
 }
 
 const SelectorSizeSetter = styled.div`

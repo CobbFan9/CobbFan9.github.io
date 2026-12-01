@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 
 export const Page = styled.div`
@@ -24,7 +23,9 @@ export const Card = styled.div`
     align-items: stretch;
     gap: 16px;
 
-    transition: box-shadow 0.2s, border-color 0.2s;
+    transition:
+        box-shadow 0.2s,
+        border-color 0.2s;
 
     &:hover {
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);

@@ -3,7 +3,7 @@ export function formatString(input: string): string {
         input = func(input);
     }
 
-    return input
+    return input;
 }
 
 function removeBold(input: string) {

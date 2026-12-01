@@ -12,15 +12,13 @@ export type GamedataContext = {
     SelectedFile: RefObject<string>;
 
     WindowState: WindowState;
-}
+};
 
 export function useGamedataContext() {
     const ctx = useContext(GamedataCtx);
 
     if (!ctx) {
-        throw new Error(
-            "useGamedataCtx must be used within GamedataProvider"
-        );
+        throw new Error("useGamedataCtx must be used within GamedataProvider");
     }
 
     return ctx;
@@ -34,7 +32,7 @@ export type GamedataVersion = {
     version: string;
     url: string;
     includeInOld: boolean;
-}
+};
 
 export function getEmptyVersion(): GamedataVersion {
     return {
@@ -45,11 +43,11 @@ export function getEmptyVersion(): GamedataVersion {
         version: "loading",
         url: "",
         includeInOld: true,
-    }
+    };
 }
 
 export enum WindowState {
     WindowState_NeedFileSelect,
     WindowState_NeedVersionSelect,
-    WindowState_FullDisplay
+    WindowState_FullDisplay,
 }

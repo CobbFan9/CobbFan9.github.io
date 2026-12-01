@@ -5,7 +5,7 @@ export type AppCardModel = {
     Title: string;
     Desc: string;
     Link: string;
-}
+};
 
 type AppListProps = {
     cards: AppCardModel[];
@@ -24,14 +24,12 @@ export default function AppList({ cards, cardHeight }: AppListProps) {
                             Open
                         </ExternalLink>
                     ) : (
-                        <Applink to={card.Link}>
-                            Open
-                        </Applink>
+                        <Applink to={card.Link}>Open</Applink>
                     )}
                 </Appcard>
             ))}
         </Applist>
-    )
+    );
 }
 
 const Applist = styled.div`
@@ -54,7 +52,9 @@ const Appcard = styled.div<{ $cardHeight?: string }>`
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: box-shadow 0.2s, border-color 0.2s;
+    transition:
+        box-shadow 0.2s,
+        border-color 0.2s;
 
     &:hover {
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
@@ -85,7 +85,9 @@ const ExternalLink = styled.a`
     border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
-    transition: box-shadow 0.3s, background-color 0.3s;
+    transition:
+        box-shadow 0.3s,
+        background-color 0.3s;
 
     &:hover {
         box-shadow: 0 0 0 2px black;
@@ -104,7 +106,9 @@ const Applink = styled(Link)`
     border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
-    transition: box-shadow 0.3s, background-color 0.3s;
+    transition:
+        box-shadow 0.3s,
+        background-color 0.3s;
 
     &:hover {
         box-shadow: 0 0 0 2px black;

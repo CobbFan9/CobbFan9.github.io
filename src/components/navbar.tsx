@@ -7,7 +7,7 @@ type navLink = {
     href: string;
     text: string;
     isBack?: boolean;
-}
+};
 
 const links: navLink[] = [
     { href: "#", text: "Back", isBack: true },
@@ -49,7 +49,9 @@ export default function NavBar() {
                                     {link.text}
                                 </Link>
                             ) : (
-                                <Link to={link.href} onClick={closeMenu}>{link.text}</Link>
+                                <Link to={link.href} onClick={closeMenu}>
+                                    {link.text}
+                                </Link>
                             )}
                         </li>
                     ))}

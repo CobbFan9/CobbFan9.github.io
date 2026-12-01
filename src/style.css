@@ -1,21 +1,21 @@
 :root {
     --background-color-dark: #121212;
-    --card-background-dark: #1E1E1E;
+    --card-background-dark: #1e1e1e;
 
-    --text-dark: #F5F5F5;
-    --text-secondary-dark: #A0A0A0;
+    --text-dark: #f5f5f5;
+    --text-secondary-dark: #a0a0a0;
 
-    --border-dark: #2E2E2E;
+    --border-dark: #2e2e2e;
     --border-hover-dark: #555555;
 
-    --accent-dark: #D4D4D4;
+    --accent-dark: #d4d4d4;
 
-    --button: #3A3A3A;
+    --button: #3a3a3a;
     --button-hover: #555555;
 
     --navbar-background-dark: #181818;
-    --navbar-border-dark: #2A2A2A;
-    --link-hover-dark: #D0D0D0;
+    --navbar-border-dark: #2a2a2a;
+    --link-hover-dark: #d0d0d0;
 
     --button-success: #16a34a;
     --button-success-hover: #15803d;
@@ -25,8 +25,8 @@
     --button-failed-hover: #b91c1c;
 
     @font-face {
-        font-family: 'TradeGothic';
-        src: url('/portraitMakerImages/TradeGothicLTCom-BdCn20.ttf') format('truetype');
+        font-family: "TradeGothic";
+        src: url("/portraitMakerImages/TradeGothicLTCom-BdCn20.ttf") format("truetype");
         font-weight: bold;
         font-style: normal;
         font-display: swap;
@@ -60,7 +60,9 @@ label {
     text-decoration: none;
     font-weight: bold;
     font-size: 16px;
-    transition: box-shadow 0.3s, background-color 0.3s;
+    transition:
+        box-shadow 0.3s,
+        background-color 0.3s;
 
     &:hover {
         box-shadow: 0 0 0 2px black;

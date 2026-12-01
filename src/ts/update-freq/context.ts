@@ -7,18 +7,16 @@ export let UpdateFreqCtx = createContext<UpdateFreqContext | undefined>(undefine
 export type UpdateFreqContext = {
     versionNames: string[];
     setVersionNames: React.Dispatch<React.SetStateAction<string[]>>;
-    
+
     versions: Record<string, EventRecord[]>;
-    setVersions: React.Dispatch<React.SetStateAction<Record<string, EventRecord[]>>>
-}
+    setVersions: React.Dispatch<React.SetStateAction<Record<string, EventRecord[]>>>;
+};
 
 export function useUpdateFreqCtx() {
     const ctx = useContext(UpdateFreqCtx);
 
     if (!ctx) {
-        throw new Error(
-            "useUpdateFreqCtx must be used within UpdateFreqProvider"
-        );
+        throw new Error("useUpdateFreqCtx must be used within UpdateFreqProvider");
     }
 
     return ctx;

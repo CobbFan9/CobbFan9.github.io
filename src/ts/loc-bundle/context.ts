@@ -15,15 +15,13 @@ export type LocBundleContext = {
 
     subscribe: (cb: () => void) => () => void;
     notify: () => void;
-}
+};
 
 export function useLocBundleContext() {
     const ctx = useContext(LocBundleCtx);
 
     if (!ctx) {
-        throw new Error(
-            "useLocBundleCtx must be used within LocBundleProvider"
-        );
+        throw new Error("useLocBundleCtx must be used within LocBundleProvider");
     }
 
     return ctx;
@@ -37,7 +35,7 @@ export type LocVersion = {
     version: string;
     url: string;
     includeInOld: boolean;
-}
+};
 
 export function getEmptyVersion(): LocVersion {
     return {
@@ -48,5 +46,5 @@ export function getEmptyVersion(): LocVersion {
         version: "loading",
         url: "",
         includeInOld: true,
-    }
+    };
 }

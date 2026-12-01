@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect } from "react";
 
 //import domtoimage from "dom-to-image";
 
@@ -29,17 +29,7 @@ export default function GenerateButton({ onAdd }: GenerateButtonProps) {
         };
 
         ctx.setRenderContent(opts);
-    }, [
-        ctx.isGL,
-        ctx.alignment,
-        ctx.relic,
-        ctx.imageUrl,
-        ctx.zetas,
-        ctx.omis,
-        ctx.zoom,
-        ctx.offsetX,
-        ctx.offsetY,
-    ]);
+    }, [ctx.isGL, ctx.alignment, ctx.relic, ctx.imageUrl, ctx.zetas, ctx.omis, ctx.zoom, ctx.offsetX, ctx.offsetY]);
 
     function onClick() {
         onAdd();
@@ -48,8 +38,10 @@ export default function GenerateButton({ onAdd }: GenerateButtonProps) {
     return (
         <Card>
             <CardRow>
-                <button className="common-button" onClick={() => onClick()}>Generate</button>
+                <button className="common-button" onClick={() => onClick()}>
+                    Generate
+                </button>
             </CardRow>
         </Card>
-    )
+    );
 }

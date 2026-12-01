@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
@@ -19,10 +19,10 @@ export default function MarqueeOption() {
         function defInit() {
             setMarqueeCount(ctx.LocalStorageManager.data.Marquee_Count ?? "-1");
             setEPass(ctx.LocalStorageManager.data.Marquee_EPass ?? "-1");
-            setStars(ctx.LocalStorageManager.data.Marquee_Stars ?? "-1")
+            setStars(ctx.LocalStorageManager.data.Marquee_Stars ?? "-1");
         }
 
-        defInit()
+        defInit();
         setReady(true);
     }, []);
 
@@ -44,21 +44,21 @@ export default function MarqueeOption() {
 
             if (marqueeCost === undefined || marqueeCount === "0" || marqueeCount === "-1") {
                 console.warn(`Failed to calc marqueeCost. ${ePass} ${stars}`);
-                ctx.SetCrystalsCounted(prev => ({
+                ctx.SetCrystalsCounted((prev) => ({
                     ...prev,
-                    "Expense_Marquee_Marquees": 0
+                    Expense_Marquee_Marquees: 0,
                 }));
 
                 return;
             }
 
             if (marqueeCount === "2") {
-                marqueeCost *= 2
+                marqueeCost *= 2;
             }
 
-            ctx.SetCrystalsCounted(prev => ({
+            ctx.SetCrystalsCounted((prev) => ({
                 ...prev,
-                "Expense_Marquee_Marquees": (marqueeCost / 28) * -1
+                Expense_Marquee_Marquees: (marqueeCost / 28) * -1,
             }));
         }
 
@@ -88,17 +88,41 @@ export default function MarqueeOption() {
 
             <CardRow>
                 <h3 style={{ marginBottom: "0px", marginTop: "20px" }}>How many Marquees are you rushing?</h3>
-                <select id="marqueeCountSelector" value={marqueeCount} onChange={onMarqueeCountSelect} className="common-button truncate-select" style={{ marginTop: "10px" }}>
-                    <option key="marqueeCountSelectorDefault" value="-1">Select Marquee Upgrade Count</option>
-                    <option key="marqueeCountSelector0" value="0">Zero</option>
-                    <option key="marqueeCountSelector1" value="1">One</option>
-                    <option key="marqueeCountSelector2" value="2">Two</option>
+                <select
+                    id="marqueeCountSelector"
+                    value={marqueeCount}
+                    onChange={onMarqueeCountSelect}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "10px" }}
+                >
+                    <option key="marqueeCountSelectorDefault" value="-1">
+                        Select Marquee Upgrade Count
+                    </option>
+                    <option key="marqueeCountSelector0" value="0">
+                        Zero
+                    </option>
+                    <option key="marqueeCountSelector1" value="1">
+                        One
+                    </option>
+                    <option key="marqueeCountSelector2" value="2">
+                        Two
+                    </option>
                 </select>
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>What is your star goal?</h3>
-                <select id="starSelector" value={stars} onChange={onStarSelect} className="common-button truncate-select" style={{ marginTop: "10px" }}>
-                    <option key="starSelectorDefault" value="-1">Select Star Goal</option>
-                    <option key="starSelector3" value="0">3 star (no packs)</option>
+                <select
+                    id="starSelector"
+                    value={stars}
+                    onChange={onStarSelect}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "10px" }}
+                >
+                    <option key="starSelectorDefault" value="-1">
+                        Select Star Goal
+                    </option>
+                    <option key="starSelector3" value="0">
+                        3 star (no packs)
+                    </option>
                     {Object.entries(marqueeNoEpMap).map(([goal, cost]) => (
                         <option key={`starSelector_${goal}`} value={goal}>
                             {`${goal} (${cost} crystals, no EP)`}
@@ -107,11 +131,21 @@ export default function MarqueeOption() {
                 </select>
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>Do you buy the Episode Pass?</h3>
-                <select id="epSelector" value={ePass} onChange={onEpSelect} className="common-button truncate-select" style={{ marginTop: "10px" }}>
-                    <option key="epSelectorNo" value="-1">No</option>
-                    <option key="epSelectorYes" value="0">Yes</option>
+                <select
+                    id="epSelector"
+                    value={ePass}
+                    onChange={onEpSelect}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "10px" }}
+                >
+                    <option key="epSelectorNo" value="-1">
+                        No
+                    </option>
+                    <option key="epSelectorYes" value="0">
+                        Yes
+                    </option>
                 </select>
             </CardRow>
         </CollapsibleCard>
-    )
+    );
 }

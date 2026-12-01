@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Card, CardRow, CardHeader, CardDescription, Page } from "../../components/calc/shard/page"
+import { Card, CardRow, CardHeader, CardDescription, Page } from "../../components/calc/shard/page";
 
 import Options from "../../components/calc/shard/options";
 
@@ -15,10 +15,8 @@ export default function ShardCalc() {
 
             <BottomCard timeTo7={timeTo7} />
         </Page>
-    )
+    );
 }
-
-
 
 function TopCard() {
     return (
@@ -31,7 +29,7 @@ function TopCard() {
                 </CardDescription>
             </CardHeader>
         </Card>
-    )
+    );
 }
 
 interface BottomCardProps {
@@ -47,5 +45,5 @@ function BottomCard({ timeTo7 }: BottomCardProps) {
                 <h2 style={{ marginBottom: "0px", marginTop: "5px" }}>{(timeTo7 / 7).toLocaleString()} weeks</h2>
             </CardRow>
         </Card>
-    )
+    );
 }
