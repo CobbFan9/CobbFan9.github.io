@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react"
+import { Suspense, useState } from "react";
 import styled from "styled-components";
 
 import Navbar from "./components/navbar";
@@ -14,61 +14,56 @@ import type { ThemeContext, Theme } from "./ts/theme";
 import { ThemeCtx, ThemeContextSetter } from "./ts/theme";
 
 export default function App() {
-	const storedTheme = localStorage.getItem("theme") as Theme | undefined;
-	const [theme, setTheme] = useState<Theme>(storedTheme ?? "Default");
+    const storedTheme = localStorage.getItem("theme") as Theme | undefined;
+    const [theme, setTheme] = useState<Theme>(storedTheme ?? "Default");
 
-	let themeCtx: ThemeContext = {
-		themeContextSetter: new ThemeContextSetter(theme, setTheme)
-	}
+    let themeCtx: ThemeContext = {
+        themeContextSetter: new ThemeContextSetter(theme, setTheme),
+    };
 
-	return (
-		<ThemeCtx.Provider value={themeCtx}>
-			<MainApp />
-		</ThemeCtx.Provider>
-	)
+    return (
+        <ThemeCtx.Provider value={themeCtx}>
+            <MainApp />
+        </ThemeCtx.Provider>
+    );
 }
 
 function MainApp() {
-	const path = window.location.pathname.replace(/\/$/, "") || "/";
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
 
-	const page = Pages.find((pageDefinition) => {
-		const paths = [
-			pageDefinition.PageMainPath,
-			...pageDefinition.PageAliasPaths,
-		];
+    const page = Pages.find((pageDefinition) => {
+        const paths = [pageDefinition.PageMainPath, ...pageDefinition.PageAliasPaths];
 
-		return paths.includes(path);
-	});
+        return paths.includes(path);
+    });
 
-	if (page === undefined) {
-		console.error("Somehow didn't find page... path was: " + path);
+    if (page === undefined) {
+        console.error("Somehow didn't find page... path was: " + path);
 
-		return (
-			<UhOh />
-		)
-	}
+        return <UhOh />;
+    }
 
-	return (
-		<Layout>
-			<GoatCounter />
+    return (
+        <Layout>
+            <GoatCounter />
 
-			<Navbar />
+            <Navbar />
 
-			<Main>
-				{
-					<Suspense fallback={<h2 style={{ color: "var(--text-dark)" }}>Loading...</h2>}>
-						<page.PageElement />
-					</Suspense>
-				}
-			</Main>
+            <Main>
+                {
+                    <Suspense fallback={<h2 style={{ color: "var(--text-dark)" }}>Loading...</h2>}>
+                        <page.PageElement />
+                    </Suspense>
+                }
+            </Main>
 
-			<Footer />
-		</Layout>
-	)
+            <Footer />
+        </Layout>
+    );
 }
 
 const Layout = styled.div`
-	min-height: 100dvh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 `;

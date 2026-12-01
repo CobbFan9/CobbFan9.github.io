@@ -44,7 +44,7 @@ export default function AssetViewer({ assetVersion, assetName, setLoading }: Ass
                 requestAnimationFrame(() => {
                     assetViewerRef.current?.scrollIntoView({
                         behavior: "smooth",
-                        block: "start"
+                        block: "start",
                     });
                 });
             } catch (err) {
@@ -59,7 +59,7 @@ export default function AssetViewer({ assetVersion, assetName, setLoading }: Ass
         <>
             <Card ref={assetViewerRef}>
                 <CardRow>
-                    {(imageList.length > 0) ? (
+                    {imageList.length > 0 ? (
                         <ImageGrid>
                             {imageList.map((item, key) => (
                                 <ThumbButton key={`${item.name}_${key}`} onClick={() => setSelectedImage(item)}>
@@ -77,19 +77,21 @@ export default function AssetViewer({ assetVersion, assetName, setLoading }: Ass
             {selectedImage && (
                 <Modal onClose={() => setSelectedImage(null)}>
                     <FullImage src={selectedImage.data} />
-                    <p style={{ color: "var(--text-dark)", textAlign: "center" }}>
-                        {selectedImage.name}
-                    </p>
+                    <p style={{ color: "var(--text-dark)", textAlign: "center" }}>{selectedImage.name}</p>
                     <div style={{ display: "flex", justifyContent: "center" }}>
-                        <a href={selectedImage.data} download={`${selectedImage.name}.png`}
-                            className="common-button" style={{ textDecoration: "none" }}>
+                        <a
+                            href={selectedImage.data}
+                            download={`${selectedImage.name}.png`}
+                            className="common-button"
+                            style={{ textDecoration: "none" }}
+                        >
                             Download PNG
                         </a>
                     </div>
                 </Modal>
             )}
         </>
-    )
+    );
 }
 
 const ImageGrid = styled.div`

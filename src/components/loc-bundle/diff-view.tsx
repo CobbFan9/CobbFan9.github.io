@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo } from "react";
 
 import Modal from "../modal";
 
-import { Card, CardRow } from "./page"
+import { Card, CardRow } from "./page";
 import type { DiffModalViewProps } from "./diff-modal-view";
 import DiffModalView from "./diff-modal-view";
 
@@ -61,25 +61,27 @@ export default function DiffView() {
                 <DiffList filter={filter} onSelect={setSelectedItem} />
             </FullWidthRow>
             {showModal && modalProps && (
-                <Modal onClose={() => { setShowModal(false); setSelectedItem(null) }}>
+                <Modal
+                    onClose={() => {
+                        setShowModal(false);
+                        setSelectedItem(null);
+                    }}
+                >
                     <DiffModalView {...modalProps} />
                 </Modal>
             )}
         </Card>
-    )
+    );
 }
 
 const useDiff = (ref: React.RefObject<LocDiff>, subscribe: (cb: () => void) => () => void) => {
-    return React.useSyncExternalStore(
-        subscribe,
-        () => ref.current!
-    );
+    return React.useSyncExternalStore(subscribe, () => ref.current!);
 };
 
 interface FilterViewProps {
     filter: "new" | "changed" | "deleted";
     setFilter: React.Dispatch<React.SetStateAction<"new" | "changed" | "deleted">>;
-};
+}
 
 export function FilterView({ filter, setFilter }: FilterViewProps) {
     const ctx = useLocBundleContext();
@@ -88,13 +90,19 @@ export function FilterView({ filter, setFilter }: FilterViewProps) {
 
     return (
         <FilterContainer>
-            <FilterButton $active={filter === "new"} onClick={() => setFilter("new")}>New ({Object.keys(diff.inFile1Not2).length})</FilterButton>
+            <FilterButton $active={filter === "new"} onClick={() => setFilter("new")}>
+                New ({Object.keys(diff.inFile1Not2).length})
+            </FilterButton>
 
-            <FilterButton $active={filter === "changed"} onClick={() => setFilter("changed")}>Changed ({Object.keys(diff.inBothButDiff).length})</FilterButton>
+            <FilterButton $active={filter === "changed"} onClick={() => setFilter("changed")}>
+                Changed ({Object.keys(diff.inBothButDiff).length})
+            </FilterButton>
 
-            <FilterButton $active={filter === "deleted"} onClick={() => setFilter("deleted")}>Deleted ({Object.keys(diff.inFile2Not1).length})</FilterButton>
+            <FilterButton $active={filter === "deleted"} onClick={() => setFilter("deleted")}>
+                Deleted ({Object.keys(diff.inFile2Not1).length})
+            </FilterButton>
         </FilterContainer>
-    )
+    );
 }
 
 const FilterContainer = styled.div`
@@ -105,7 +113,7 @@ const FilterContainer = styled.div`
 const FilterButton = styled.button<{ $active: boolean }>`
     padding: 10px 20px;
     border: 1px solid var(--border-dark);
-    background: ${({ $active }) => $active ? "var(--button-hover)" : "var(--button)"};
+    background: ${({ $active }) => ($active ? "var(--button-hover)" : "var(--button)")};
     color: white;
     cursor: pointer;
 
@@ -150,18 +158,23 @@ export function DiffList({ filter, onSelect }: DiffListProps) {
                 baseItems = [];
         }
 
-        return baseItems.filter(item =>
-            item.toLowerCase().includes(search.toLowerCase())
-        );
+        return baseItems.filter((item) => item.toLowerCase().includes(search.toLowerCase()));
     }, [filter, search, diff]);
 
     return (
         <ContentArea>
-            <SearchInput type="text" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <SearchInput
+                type="text"
+                placeholder="Search..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
 
             <ListContainer>
                 {items.map((item, _) => (
-                    <ListRowButton key={item} onClick={() => onSelect(item)}>{item}</ListRowButton>
+                    <ListRowButton key={item} onClick={() => onSelect(item)}>
+                        {item}
+                    </ListRowButton>
                 ))}
             </ListContainer>
         </ContentArea>
@@ -199,7 +212,9 @@ const ListRowButton = styled.button`
     overflow-wrap: anywhere;
     word-break: break-word;
 
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
 
     &:hover {
         border-color: var(--border-hover-dark);

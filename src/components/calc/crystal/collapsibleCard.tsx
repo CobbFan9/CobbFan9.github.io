@@ -1,4 +1,3 @@
-
 import { useState, useId } from "react";
 import type { ReactNode } from "react";
 import styled from "styled-components";
@@ -36,7 +35,7 @@ export function CollapsibleCard({ title, children, defaultExpanded = true }: Col
     };
 
     return (
-        <Card style={{ paddingTop: "8px", paddingBottom: "10px"}}>
+        <Card style={{ paddingTop: "8px", paddingBottom: "10px" }}>
             <CollapsibleCardHeader style={{ marginTop: "6px" }}>
                 <CollapseButton
                     $expanded={expanded}
@@ -48,16 +47,10 @@ export function CollapsibleCard({ title, children, defaultExpanded = true }: Col
                     {">"}
                 </CollapseButton>
 
-                <CollapsibleCardTitle>
-                    {title}
-                </CollapsibleCardTitle>
+                <CollapsibleCardTitle>{title}</CollapsibleCardTitle>
             </CollapsibleCardHeader>
 
-            {expanded && (
-                <CollapsibleCardContent id={contentId}>
-                    {children}
-                </CollapsibleCardContent>
-            )}
+            {expanded && <CollapsibleCardContent id={contentId}>{children}</CollapsibleCardContent>}
         </Card>
     );
 }
@@ -93,8 +86,10 @@ export const CollapseButton = styled.button<{ $expanded: boolean }>`
     height: 24px;
     line-height: 1;
 
-    transform: rotate(${({ $expanded }) => $expanded ? "90deg" : "0deg"});
-    transition: transform 0.2s ease, color 0.2s;
+    transform: rotate(${({ $expanded }) => ($expanded ? "90deg" : "0deg")});
+    transition:
+        transform 0.2s ease,
+        color 0.2s;
 
     &:hover {
         color: var(--text-dark);

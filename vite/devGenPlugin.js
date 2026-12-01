@@ -1,4 +1,3 @@
-
 import fs from "node:fs/promises";
 import path from "node:path";
 import React from "react";
@@ -25,11 +24,12 @@ async function getExpectedHtml(page) {
             React.Fragment,
             null,
             React.createElement("title", null, page.PageTitle),
-            ...page.PageMetaTags
-        )
+            ...page.PageMetaTags,
+        ),
     ).replace(/></g, ">\n<");
 
-    return prettier.format(`<!DOCTYPE html>
+    return prettier.format(
+        `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${metaTags}
@@ -54,7 +54,9 @@ ${metaTags}
     <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
-`, { parser: "html" });
+`,
+        { parser: "html" },
+    );
 }
 
 export default function devGenPlugin() {
@@ -83,10 +85,7 @@ export default function devGenPlugin() {
             const missing = [];
 
             for (const page of Pages) {
-                const paths = [
-                    page.PageMainPath,
-                    ...page.PageAliasPaths,
-                ];
+                const paths = [page.PageMainPath, ...page.PageAliasPaths];
 
                 for (const pagePath of paths) {
                     const outputFile = getOutputFile(pagePath, htmlDir);
@@ -159,19 +158,13 @@ export default function devGenPlugin() {
         },
 
         handleHotUpdate({ file }) {
-            const relativePath = path.relative(
-                server.config.root,
-                file
-            ).replaceAll("\\", "/");
+            const relativePath = path.relative(server.config.root, file).replaceAll("\\", "/");
 
             // Recheck when source files that could affect page
             // definitions or metadata change.
-            if (
-                relativePath.startsWith("src/") &&
-                /\.(ts|tsx|js|jsx)$/.test(relativePath)
-            ) {
+            if (relativePath.startsWith("src/") && /\.(ts|tsx|js|jsx)$/.test(relativePath)) {
                 scheduleCheck();
             }
-        }
+        },
     };
 }

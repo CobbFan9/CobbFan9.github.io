@@ -5,20 +5,17 @@ import { Card, CardRow } from "./page";
 import EventFrequencyChart from "./grapher";
 
 export default function GraphLoader() {
-    const ctx = useUpdateFreqCtx()
+    const ctx = useUpdateFreqCtx();
 
     return (
         <>
-            {
-                ctx.versionNames.map(vn => (
-                    <Card key={vn}>
-                        <CardRow>
-                            <EventFrequencyChart events={ctx.versions[vn]} type={vn} />
-                        </CardRow>
-                    </Card>
-                ))
-
-            }
+            {ctx.versionNames.map((vn) => (
+                <Card key={vn}>
+                    <CardRow>
+                        <EventFrequencyChart events={ctx.versions[vn]} type={vn} />
+                    </CardRow>
+                </Card>
+            ))}
         </>
-    )
+    );
 }

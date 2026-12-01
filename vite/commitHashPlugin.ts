@@ -1,20 +1,20 @@
-import type { Plugin } from 'vite'
+import type { Plugin } from "vite";
 
 export default function commitHashPlugin(): Plugin {
     return {
-        name: 'commit-hash',
+        name: "commit-hash",
 
         config(_config, { command }) {
-            let hash = 'dev'
+            let hash = "dev";
 
-            if (command === 'build') {
-                hash = process.env.GIT_COMMIT?.slice(0, 7) ?? 'unknown'
+            if (command === "build") {
+                hash = process.env.GIT_COMMIT?.slice(0, 7) ?? "unknown";
             }
 
             let appUrl = process.env.APP_URL;
             if (appUrl === undefined) {
                 console.log("[commit-hash-plugin] Using standard url");
-                appUrl = 'https://CobbFan9.github.io';
+                appUrl = "https://CobbFan9.github.io";
             } else {
                 console.log(`[commit-hash-plugin] Using custom url: ${appUrl}`);
             }
@@ -22,12 +22,10 @@ export default function commitHashPlugin(): Plugin {
             return {
                 define: {
                     __COMMIT_HASH__: JSON.stringify(hash),
-                    __APP_ENV__: JSON.stringify(
-                        process.env.APP_ENV ?? 'alpha'
-                    ),
+                    __APP_ENV__: JSON.stringify(process.env.APP_ENV ?? "alpha"),
                     __APP_URL__: JSON.stringify(appUrl),
                 },
-            }
+            };
         },
-    }
+    };
 }

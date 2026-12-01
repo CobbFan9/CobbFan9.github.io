@@ -12,18 +12,18 @@ export async function Load(ver1: LocVersion, ver2: LocVersion): Promise<LocDiff>
 export type LocFile = {
     version: string;
     data: Record<string, string>;
-}
+};
 
 export type LocDiff = {
     inFile1Not2: Record<string, string>;
     inFile2Not1: Record<string, string>;
     inBothButDiff: Record<string, LocChanged>;
-}
+};
 
 export type LocChanged = {
     file1: string;
     file2: string;
-}
+};
 
 export async function DownloadLocFile(url: string): Promise<LocFile> {
     const resp = await fetch(url);
@@ -37,7 +37,7 @@ export async function DownloadLocFile(url: string): Promise<LocFile> {
         const toMarshal = decodeBrotli(arrayBuffer);
         return JSON.parse(toMarshal) as LocFile;
     } else {
-        return await resp.json() as LocFile;
+        return (await resp.json()) as LocFile;
     }
 }
 

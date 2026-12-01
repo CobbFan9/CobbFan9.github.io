@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import styled from "styled-components";
 
-import { createRenderer } from '@cobbfan9/html-to-image'
+import { createRenderer } from "@cobbfan9/html-to-image";
 
 import type { PortraitMakerContext } from "../ts/portrait-maker/context";
-import { PortraitMakerCtx, usePortraitMakerCtx } from "../ts/portrait-maker/context"
+import { PortraitMakerCtx, usePortraitMakerCtx } from "../ts/portrait-maker/context";
 
 import type { SwgohPortraitOpts } from "../components/swgohPortrait";
 import { Alignment } from "../components/swgohPortrait";
@@ -35,13 +35,9 @@ export default function PortraitMaker() {
     const [renderContent, setRenderContent] = useState<SwgohPortraitOpts | null>(null);
     const [versionRef, setVersionRef] = useState<number>(0);
 
-    const previewRenderer = useRef(
-        createRenderer({ pixelRatio: 1, skipFonts: false })
-    );
+    const previewRenderer = useRef(createRenderer({ pixelRatio: 1, skipFonts: false }));
 
-    const exportRenderer = useRef(
-        createRenderer({ pixelRatio: 4, skipFonts: false })
-    );
+    const exportRenderer = useRef(createRenderer({ pixelRatio: 4, skipFonts: false }));
 
     const diffListeners = useRef(new Set<() => void>());
     const subscribe = (cb: () => void) => {
@@ -53,7 +49,7 @@ export default function PortraitMaker() {
     };
 
     const notify = () => {
-        setVersionRef(prev => prev + 1);
+        setVersionRef((prev) => prev + 1);
         for (const cb of diffListeners.current) {
             cb();
         }
@@ -74,9 +70,7 @@ export default function PortraitMaker() {
 
         await new Promise<void>((resolve, reject) => {
             img.onload = () => resolve();
-            img.onerror = () => reject(
-                new Error("Failed to load rendered image")
-            );
+            img.onerror = () => reject(new Error("Failed to load rendered image"));
         });
 
         const canvas = ctx.canvasRef.current;
@@ -103,8 +97,8 @@ export default function PortraitMaker() {
     }
 
     const notifyReady = () => {
-        renderToCanvas()
-    }
+        renderToCanvas();
+    };
 
     let ctx: PortraitMakerContext = {
         isGL,
@@ -138,7 +132,7 @@ export default function PortraitMaker() {
         setVersionRef,
         notifyReady: notifyReady,
         renderHighQuality: renderHighQuality,
-    }
+    };
 
     const [showAll, setShowAll] = useState(false);
 
@@ -171,7 +165,6 @@ export default function PortraitMaker() {
                         <Renderer />
                     </>
                 )}
-
             </Page>
         </PortraitMakerCtx.Provider>
     );
@@ -195,6 +188,8 @@ function DebugMode() {
     }
 
     return (
-        <button className="common-button" onClick={() => onClick()}>Debug Mode</button>
-    )
+        <button className="common-button" onClick={() => onClick()}>
+            Debug Mode
+        </button>
+    );
 }

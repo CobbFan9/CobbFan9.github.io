@@ -17,8 +17,8 @@ export default function LocBundle() {
     let locDiff = useRef<LocDiff>({
         inFile1Not2: {},
         inFile2Not1: {},
-        inBothButDiff: {}
-    })
+        inBothButDiff: {},
+    });
 
     const diffListeners = useRef(new Set<() => void>());
     const subscribe = (cb: () => void) => {
@@ -59,7 +59,7 @@ export default function LocBundle() {
         Diff: locDiff,
         subscribe: subscribe,
         notify: notify,
-    }
+    };
 
     const [showAll, setShowAll] = useState(false);
 
@@ -78,18 +78,17 @@ export default function LocBundle() {
                 <Card>
                     <CardRow>
                         <Paragraph>
-                            This tool downloads and parses SWGoH localization bundles. Localization bundles are files that store all in-game text and enable translation across different languages.
+                            This tool downloads and parses SWGoH localization bundles. Localization bundles are files
+                            that store all in-game text and enable translation across different languages.
                         </Paragraph>
                     </CardRow>
                 </Card>
                 <VersionSelect onAdd={showAllSetter} />
 
-                {showAll && (
-                    <DiffView />
-                )}
+                {showAll && <DiffView />}
             </Page>
         </LocBundleCtx.Provider>
-    )
+    );
 }
 
 const Paragraph = styled.p`

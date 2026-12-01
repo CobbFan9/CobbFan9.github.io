@@ -11,7 +11,7 @@ export default function moveHtmlPlugin() {
 
         async closeBundle() {
             const entries = await fs.readdir(HTML_DIR, {
-                withFileTypes: true
+                withFileTypes: true,
             });
 
             for (const entry of entries) {
@@ -20,7 +20,7 @@ export default function moveHtmlPlugin() {
 
                 await fs.rm(destination, {
                     recursive: true,
-                    force: true
+                    force: true,
                 });
 
                 await fs.rename(source, destination);
@@ -28,8 +28,8 @@ export default function moveHtmlPlugin() {
 
             await fs.rm(HTML_DIR, {
                 recursive: true,
-                force: true
+                force: true,
             });
-        }
+        },
     };
 }

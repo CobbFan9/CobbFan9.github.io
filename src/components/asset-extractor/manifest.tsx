@@ -24,7 +24,7 @@ export default function Manifest({ setSelectedAssetName, assetVersion }: Manifes
             requestAnimationFrame(() => {
                 manifestRef.current?.scrollIntoView({
                     behavior: "smooth",
-                    block: "start"
+                    block: "start",
                 });
             });
         }
@@ -33,9 +33,7 @@ export default function Manifest({ setSelectedAssetName, assetVersion }: Manifes
     }, [assetVersion]);
 
     const items = useMemo(() => {
-        return manifestEntries.filter(item =>
-            item.toLowerCase().includes(searchTerm.toLowerCase())
-        );
+        return manifestEntries.filter((item) => item.toLowerCase().includes(searchTerm.toLowerCase()));
     }, [manifestEntries, searchTerm]);
 
     return (
@@ -44,17 +42,24 @@ export default function Manifest({ setSelectedAssetName, assetVersion }: Manifes
                 <ContentArea>
                     <h3 style={{ color: "var(--text-dark)" }}>Select an asset to load:</h3>
 
-                    <SearchInput type="text" placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                    <SearchInput
+                        type="text"
+                        placeholder="Search..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
 
                     <ListContainer>
                         {items.slice(0, 20).map((item, _) => (
-                            <ListRowButton key={item} onClick={() => setSelectedAssetName(item)}>{item}</ListRowButton>
+                            <ListRowButton key={item} onClick={() => setSelectedAssetName(item)}>
+                                {item}
+                            </ListRowButton>
                         ))}
                     </ListContainer>
                 </ContentArea>
             </FullWidthRow>
         </Card>
-    )
+    );
 }
 
 const ContentArea = styled.div`
@@ -93,7 +98,9 @@ const ListRowButton = styled.button`
     overflow-wrap: anywhere;
     word-break: break-word;
 
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
 
     &:hover {
         border-color: var(--border-hover-dark);

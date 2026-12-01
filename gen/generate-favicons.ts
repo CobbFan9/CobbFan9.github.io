@@ -1,4 +1,3 @@
-
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -36,10 +35,7 @@ async function generateFavicons(): Promise<void> {
     const pngBuffers: Buffer[] = [];
 
     for (const size of sizes) {
-        const buffer = await sharp(source)
-            .resize(size, size, { fit: "contain" })
-            .png()
-            .toBuffer();
+        const buffer = await sharp(source).resize(size, size, { fit: "contain" }).png().toBuffer();
 
         pngBuffers.push(buffer);
     }
@@ -67,10 +63,7 @@ async function generateFavicons(): Promise<void> {
         offset += pngBuffers[index].length;
     });
 
-    fs.writeFileSync(
-        icoPath,
-        Buffer.concat([header, ...pngBuffers])
-    );
+    fs.writeFileSync(icoPath, Buffer.concat([header, ...pngBuffers]));
 
     console.log("Favicons generated successfully:");
     console.log(`  ${pngPath}`);
@@ -78,9 +71,6 @@ async function generateFavicons(): Promise<void> {
 }
 
 generateFavicons().catch((error: unknown) => {
-    console.error(
-        "Failed to generate favicons:",
-        error instanceof Error ? error.message : error
-    );
+    console.error("Failed to generate favicons:", error instanceof Error ? error.message : error);
     process.exitCode = 1;
 });

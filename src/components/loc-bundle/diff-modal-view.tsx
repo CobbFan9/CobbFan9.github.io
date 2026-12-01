@@ -3,27 +3,27 @@ import { useState } from "react";
 
 import { diffChars } from "diff";
 
-import { Page, Card, CardRow } from "./page"
+import { Page, Card, CardRow } from "./page";
 
 import { Copy, formatString, DiscordFormat } from "../../ts/loc-bundle/format";
 
 export type DiffModalViewProps =
     | {
-        type: "new";
-        string1: string;
-        string2: string;
-    }
+          type: "new";
+          string1: string;
+          string2: string;
+      }
     | {
-        type: "deleted";
-        string1: string;
-        string2: string;
-    }
+          type: "deleted";
+          string1: string;
+          string2: string;
+      }
     | {
-        type: "changed";
-        string1: string;
-        string2: string;
-        string3: string;
-    };
+          type: "changed";
+          string1: string;
+          string2: string;
+          string3: string;
+      };
 
 export default function DiffModalView(props: DiffModalViewProps) {
     const [copiedF, setCopiedF] = useState(false);
@@ -35,7 +35,7 @@ export default function DiffModalView(props: DiffModalViewProps) {
 
         setCopied(true);
         setTimeout(() => setCopied(false), 1200);
-    }
+    };
 
     return (
         <Page>
@@ -44,9 +44,7 @@ export default function DiffModalView(props: DiffModalViewProps) {
                     <Title>
                         <b>{getTitle(props.type)}</b>
                     </Title>
-                    <Paragraph>
-                        {props.string1}
-                    </Paragraph>
+                    <Paragraph>{props.string1}</Paragraph>
                 </CardRow>
             </Card>
             {props.type !== "changed" ? (
@@ -58,11 +56,16 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                 <Title>
                                     <b>Formatted String</b>
                                 </Title>
-                                <CopyButton $copied={copiedF} onClick={() => handleCopy(setCopiedF, formatString(props.string2))}>
+                                <CopyButton
+                                    $copied={copiedF}
+                                    onClick={() => handleCopy(setCopiedF, formatString(props.string2))}
+                                >
                                     {copiedF ? "Copied!" : "Copy"}
                                 </CopyButton>
                             </CardHeader>
-                            <Paragraph style={{ margin: "6px", whiteSpace: "pre-wrap" }}>{formatString(props.string2)}</Paragraph>
+                            <Paragraph style={{ margin: "6px", whiteSpace: "pre-wrap" }}>
+                                {formatString(props.string2)}
+                            </Paragraph>
                         </CardRow>
                     </Card>
                     <Card>
@@ -86,12 +89,15 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                 <Title>
                                     <b>Discord Sharing</b>
                                 </Title>
-                                <CopyButton $copied={copiedD} onClick={() => handleCopy(setCopiedD, DiscordFormat(props.string1, props.string2))}>
+                                <CopyButton
+                                    $copied={copiedD}
+                                    onClick={() => handleCopy(setCopiedD, DiscordFormat(props.string1, props.string2))}
+                                >
                                     {copiedD ? "Copied!" : "Copy"}
                                 </CopyButton>
                             </CardHeader>
 
-                            <Paragraph style={{ margin: "6px"}}>Copy with extra formatting for Discord</Paragraph>
+                            <Paragraph style={{ margin: "6px" }}>Copy with extra formatting for Discord</Paragraph>
                         </CardRow>
                     </Card>
                 </>
@@ -104,14 +110,15 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                 <Title>
                                     <b>Formatted Diff</b>
                                 </Title>
-                                <CopyButton $copied={copiedF} onClick={() => handleCopy(setCopiedF, formatString(props.string2))}>
+                                <CopyButton
+                                    $copied={copiedF}
+                                    onClick={() => handleCopy(setCopiedF, formatString(props.string2))}
+                                >
                                     {copiedR ? "Copied!" : "Copy"}
                                 </CopyButton>
                             </CardHeader>
 
-                            <DiffText>
-                                {renderDiff(formatString(props.string2), formatString(props.string3))}
-                            </DiffText>
+                            <DiffText>{renderDiff(formatString(props.string2), formatString(props.string3))}</DiffText>
                         </CardRow>
                     </Card>
                     <Card>
@@ -126,9 +133,7 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                 </CopyButton>
                             </CardHeader>
 
-                            <DiffText>
-                                {renderDiff(props.string2, props.string3)}
-                            </DiffText>
+                            <DiffText>{renderDiff(props.string2, props.string3)}</DiffText>
                         </CardRow>
                     </Card>
                     <Card>
@@ -138,12 +143,15 @@ export default function DiffModalView(props: DiffModalViewProps) {
                                 <Title>
                                     <b>Discord Sharing</b>
                                 </Title>
-                                <CopyButton $copied={copiedD} onClick={() => handleCopy(setCopiedD, DiscordFormat(props.string1, props.string2))}>
+                                <CopyButton
+                                    $copied={copiedD}
+                                    onClick={() => handleCopy(setCopiedD, DiscordFormat(props.string1, props.string2))}
+                                >
                                     {copiedD ? "Copied!" : "Copy"}
                                 </CopyButton>
                             </CardHeader>
 
-                            <Paragraph style={{ margin: "6px"}}>Copy with extra formatting for Discord</Paragraph>
+                            <Paragraph style={{ margin: "6px" }}>Copy with extra formatting for Discord</Paragraph>
                         </CardRow>
                     </Card>
                 </>
@@ -201,8 +209,7 @@ const CopyButton = styled.button<{ $copied?: boolean }>`
     justify-self: end;
     width: fit-content;
 
-    background: ${({ $copied }) =>
-        $copied ? "#2e7d32" : "var(--button)"};
+    background: ${({ $copied }) => ($copied ? "#2e7d32" : "var(--button)")};
 
     color: white;
 
@@ -214,8 +221,7 @@ const CopyButton = styled.button<{ $copied?: boolean }>`
     transition: background-color 0.2s ease;
 
     &:hover {
-        background: ${({ $copied }) =>
-        $copied ? "#2e7d32" : "var(--button-hover)"};
+        background: ${({ $copied }) => ($copied ? "#2e7d32" : "var(--button-hover)")};
     }
 `;
 

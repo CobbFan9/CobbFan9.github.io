@@ -11,11 +11,9 @@ const appCardList: AppCardModel[] = [
         Title: "Shard Calculator",
         Desc: "Calculate how much time it will take to farm a unit's shards!",
         Link: "/calc/shard",
-    }
-]
+    },
+];
 
 export default function Calculators() {
-    return (
-        <AppList cards={appCardList} />
-    )
+    return <AppList cards={appCardList} />;
 }

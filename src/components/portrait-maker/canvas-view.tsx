@@ -20,7 +20,7 @@ export default function CanvasView() {
                 <Canvas ref={ctx.canvasRef} />
             </CardRow>
         </Card>
-    )
+    );
 }
 
 const Canvas = styled.canvas`

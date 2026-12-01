@@ -14,13 +14,13 @@ export default async function openBundle(bundle: ArrayBuffer, name: string): Pro
             if (obj.classID === 28) {
                 const texture = obj as Texture2D;
 
-                const img = await texture.Export()
+                const img = await texture.Export();
                 if (img === null) continue;
 
                 resp.push({
                     data: img,
-                    name: await texture.GetName()
-                })
+                    name: await texture.GetName(),
+                });
 
                 console.log("Exported image");
             }

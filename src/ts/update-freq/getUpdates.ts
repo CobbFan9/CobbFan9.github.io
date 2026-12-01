@@ -2,16 +2,11 @@ import type { EventRecord } from "../../components/update-freq/grapher";
 
 const workerUrl = "https://swgoh-assets.lego-fan9.workers.dev/updates";
 
-const displayOrder = [
-    "latestGamedataVersion",
-    "assetVersion",
-    "latestLocalizationBundleVersion",
-    "serverVersion",
-];
+const displayOrder = ["latestGamedataVersion", "assetVersion", "latestLocalizationBundleVersion", "serverVersion"];
 
 interface GetUpdatesResponse {
-    versionNames: string[]
-    versions: Record<string, EventRecord[]>
+    versionNames: string[];
+    versions: Record<string, EventRecord[]>;
 }
 
 export default async function GetUpdates(): Promise<GetUpdatesResponse> {
@@ -25,7 +20,7 @@ export default async function GetUpdates(): Promise<GetUpdatesResponse> {
         if (!response.ok) {
             console.error(`Non ok status getting updates log: ${response.status}, ${response.text}`);
 
-            return resp
+            return resp;
         }
 
         const csv = await response.text();
@@ -54,17 +49,17 @@ export default async function GetUpdates(): Promise<GetUpdatesResponse> {
             const aIndex = displayOrder.indexOf(a);
             const bIndex = displayOrder.indexOf(b);
 
-            return (aIndex === -1 ? Infinity : aIndex) -
-                (bIndex === -1 ? Infinity : bIndex);
+            return (aIndex === -1 ? Infinity : aIndex) - (bIndex === -1 ? Infinity : bIndex);
         });
-
     } catch (e) {
         console.error(`Had an exception fetching updates: ${e}`);
 
         return resp;
     }
 
-    console.log(`Fetched ${Object.values(resp.versions).flat().length} updates, under ${resp.versionNames.length} types`);
+    console.log(
+        `Fetched ${Object.values(resp.versions).flat().length} updates, under ${resp.versionNames.length} types`,
+    );
 
-    return resp
+    return resp;
 }

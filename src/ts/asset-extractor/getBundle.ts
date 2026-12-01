@@ -1,5 +1,3 @@
-
-
 export default async function getBundle(version: string, item: string): Promise<ArrayBuffer> {
     const resp = await fetch(`https://swgoh-assets.lego-fan9.workers.dev/assets?version=${version}&item=${item}`);
     if (!resp.ok) {
@@ -7,4 +5,4 @@ export default async function getBundle(version: string, item: string): Promise<
     }
 
     return await resp.arrayBuffer();
-} 
+}

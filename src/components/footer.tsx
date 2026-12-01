@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-import Link from "./link"
+import Link from "./link";
 
 export default function Footer() {
     return (
@@ -10,9 +10,13 @@ export default function Footer() {
                     <Link to="/">Home</Link>
                     <Link to="/about">About</Link>
                     <Link to="/terms">Terms</Link>
-                    <a href="https://discord.gg/cmZjsRBwTY" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a href="https://discord.gg/cmZjsRBwTY" target="_blank" rel="noopener noreferrer">
+                        Discord
+                    </a>
                     <Link to="/ai-use-policy">Ai Use Policy</Link>
-                    <a href="https://github.com/CobbFan9/CobbFan9.github.io" target="_blank" rel="noopener noreferrer">Source Code</a>
+                    <a href="https://github.com/CobbFan9/CobbFan9.github.io" target="_blank" rel="noopener noreferrer">
+                        Source Code
+                    </a>
                 </FooterLinks>
 
                 <FooterText>

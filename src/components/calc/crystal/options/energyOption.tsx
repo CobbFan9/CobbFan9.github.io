@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-import { CardRow, CardHeader } from "../page"
+import { CardRow, CardHeader } from "../page";
 import { CollapsibleCard } from "../collapsibleCard";
 
 import { useCrystalCalcCtx } from "../../../../ts/calc/crystal/context";
-import type { IEnergyRefresh } from "../../../../ts/calc/crystal/LocalStorageManager"
+import type { IEnergyRefresh } from "../../../../ts/calc/crystal/LocalStorageManager";
 
 import { energyRefresh, cantinaEnergyRefresh } from "./lotsOfDataThatIDidntLikeInOtherFiles";
 
@@ -52,9 +52,9 @@ export default function EnergyOption() {
                 totalCost -= (energyRefresh[energy.Conquest] ?? 0) / 2;
             }
 
-            ctx.SetCrystalsCounted(prev => ({
+            ctx.SetCrystalsCounted((prev) => ({
                 ...prev,
-                "Expense_Energy_Energy Refreshes": totalCost
+                "Expense_Energy_Energy Refreshes": totalCost,
             }));
         }
 
@@ -68,7 +68,9 @@ export default function EnergyOption() {
             <CardHeader>
                 <h2 style={{ marginBottom: "0px", marginTop: "0px" }}>Energy Refreshes</h2>
                 <p style={{ marginBottom: "0px", marginTop: "5px" }}>How many energy refreshes do you do?</p>
-                <p style={{ marginBottom: "0px", marginTop: "5px" }}>Note: Conquest refreshes are half cost in final tally due to only being a thing half the month.</p>
+                <p style={{ marginBottom: "0px", marginTop: "5px" }}>
+                    Note: Conquest refreshes are half cost in final tally due to only being a thing half the month.
+                </p>
             </CardHeader>
 
             {[
@@ -76,24 +78,26 @@ export default function EnergyOption() {
                 { key: "Cantina", costs: cantinaEnergyRefresh, defValue: energy.Cantina },
                 { key: "Mod", costs: energyRefresh, defValue: energy.Mod },
                 { key: "Ship", costs: energyRefresh, defValue: energy.Ship },
-                { key: "Conquest", costs: energyRefresh, defValue: energy.Conquest }
+                { key: "Conquest", costs: energyRefresh, defValue: energy.Conquest },
             ].map(({ key, costs, defValue }) => (
                 <CardRow key={key}>
                     <div style={{ display: "flex", gap: "10px", width: "100%", alignItems: "center" }}>
-                        <label style={{ flex: 0.2 }} className="common-button" >{key + ":"}</label>
+                        <label style={{ flex: 0.2 }} className="common-button">
+                            {key + ":"}
+                        </label>
 
                         <EnergySelector
                             id={`energy${key}`}
                             label={key}
                             value={defValue ?? "-1"}
                             costs={costs}
-                            onChange={(value) => setEnergy(prev => ({ ...prev, [key]: value }))}
+                            onChange={(value) => setEnergy((prev) => ({ ...prev, [key]: value }))}
                         />
                     </div>
                 </CardRow>
             ))}
         </CollapsibleCard>
-    )
+    );
 }
 
 interface EnergySelectorProps {

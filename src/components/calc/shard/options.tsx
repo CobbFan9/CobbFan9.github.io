@@ -39,8 +39,16 @@ export default function Options({ setTimeTo7 }: OptionsProps) {
         <Card>
             <CardRow>
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>What star are you trying to reach?</h3>
-                <select id="starGoalSelector" value={starGoal} onChange={(e) => setStarGoal(e.target.value)} className="common-button truncate-select" style={{ marginTop: "6px" }}>
-                    <option key="starGoalSelectorDefault" value="-1">Select Star Goal</option>
+                <select
+                    id="starGoalSelector"
+                    value={starGoal}
+                    onChange={(e) => setStarGoal(e.target.value)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "6px" }}
+                >
+                    <option key="starGoalSelectorDefault" value="-1">
+                        Select Star Goal
+                    </option>
                     {Object.entries(starLevelReqs).map(([starCount, _]) => (
                         <option key={`starGoalSelector-${starCount}`} value={starCount}>
                             {`${starCount}`}
@@ -49,8 +57,16 @@ export default function Options({ setTimeTo7 }: OptionsProps) {
                 </select>
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>What is your current star?</h3>
-                <select id="currentStarSelector" value={currentStar} onChange={(e) => setCurrentStar(e.target.value)} className="common-button truncate-select" style={{ marginTop: "6px" }}>
-                    <option key="starGoalSelectorDefault" value="-1">Select Current Star</option>
+                <select
+                    id="currentStarSelector"
+                    value={currentStar}
+                    onChange={(e) => setCurrentStar(e.target.value)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "6px" }}
+                >
+                    <option key="starGoalSelectorDefault" value="-1">
+                        Select Current Star
+                    </option>
                     {Object.entries(starLevelReqs).map(([starCount, _]) => (
                         <option key={`starGoalSelector-${starCount}`} value={starCount}>
                             {`${starCount}`}
@@ -59,24 +75,52 @@ export default function Options({ setTimeTo7 }: OptionsProps) {
                 </select>
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>Is the unit accelerated?</h3>
-                <select id="acceleratedSelector" value={accelerated} onChange={(e) => setAccelerated(e.target.value)} className="common-button truncate-select" style={{ marginTop: "6px" }}>
-                    <option key="acceleratedSelectorDefault" value="-1">Select Accelerated</option>
-                    <option key="acceleratedSelectorNo" value="0">No</option>
-                    <option key="acceleratedSelectorYes" value="1">Yes</option>
+                <select
+                    id="acceleratedSelector"
+                    value={accelerated}
+                    onChange={(e) => setAccelerated(e.target.value)}
+                    className="common-button truncate-select"
+                    style={{ marginTop: "6px" }}
+                >
+                    <option key="acceleratedSelectorDefault" value="-1">
+                        Select Accelerated
+                    </option>
+                    <option key="acceleratedSelectorNo" value="0">
+                        No
+                    </option>
+                    <option key="acceleratedSelectorYes" value="1">
+                        Yes
+                    </option>
                 </select>
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>How many shards do you have right now?</h3>
-                <NumberInput type="number" id={"shardsObtainedSelector"} min="0" max="330" style={{ marginTop: "6px" }}
-                    value={shardsObtained} onChange={(e) => setShardsObtained(e.target.value)}
-                    onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()} className="common-button" />
+                <NumberInput
+                    type="number"
+                    id={"shardsObtainedSelector"}
+                    min="0"
+                    max="330"
+                    style={{ marginTop: "6px" }}
+                    value={shardsObtained}
+                    onChange={(e) => setShardsObtained(e.target.value)}
+                    onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()}
+                    className="common-button"
+                />
 
                 <h3 style={{ marginBottom: "0px", marginTop: "25px" }}>How many sims will you do per day?</h3>
-                <NumberInput type="number" id={"simsPerDaySelector"} min="1" max="100" style={{ marginTop: "6px" }}
-                    value={simsPerDay} onChange={(e) => setSimsPerDay(e.target.value)}
-                    onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()} className="common-button" />
+                <NumberInput
+                    type="number"
+                    id={"simsPerDaySelector"}
+                    min="1"
+                    max="100"
+                    style={{ marginTop: "6px" }}
+                    value={simsPerDay}
+                    onChange={(e) => setSimsPerDay(e.target.value)}
+                    onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()}
+                    className="common-button"
+                />
             </CardRow>
         </Card>
-    )
+    );
 }
 
 const starLevelReqs: Record<string, number> = {
@@ -87,8 +131,8 @@ const starLevelReqs: Record<string, number> = {
     "4": 80,
     "5": 145,
     "6": 230,
-    "7": 330
-}
+    "7": 330,
+};
 
 const NumberInput = styled.input`
     &::-webkit-inner-spin-button,
@@ -110,6 +154,8 @@ const NumberInput = styled.input`
     color: var(--text-dark);
     font-size: 16px;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 `;

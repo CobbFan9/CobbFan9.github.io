@@ -25,9 +25,7 @@ export default function Modal({ children, onClose }: ModalProps) {
     return (
         <Overlay onClick={onClose}>
             <ModalContent onClick={(e) => e.stopPropagation()}>
-                <CloseButton onClick={onClose}>
-                    ✕
-                </CloseButton>
+                <CloseButton onClick={onClose}>✕</CloseButton>
 
                 {children}
             </ModalContent>

@@ -10,11 +10,7 @@ export default function Link({ to, onClick, children, ...props }: LinkProps) {
     };
 
     return (
-        <a
-            {...props}
-            href={to}
-            onClick={handleClick}
-        >
+        <a {...props} href={to} onClick={handleClick}>
             {children}
         </a>
     );

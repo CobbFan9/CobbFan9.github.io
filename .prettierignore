@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-node/
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.github/
+html/

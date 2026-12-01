@@ -1,7 +1,5 @@
-
 import styled from "styled-components";
 import { useThemeContext } from "../ts/theme";
-
 
 export default function ThemeSelector() {
     const ctx = useThemeContext();
@@ -9,7 +7,10 @@ export default function ThemeSelector() {
     const isDark = ctx.themeContextSetter.currentTheme === "Dark" || ctx.themeContextSetter.currentTheme === "Default";
 
     return (
-        <Button onClick={() => ctx.themeContextSetter.setTheme(isDark ? "Light" : "Dark")} aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}>
+        <Button
+            onClick={() => ctx.themeContextSetter.setTheme(isDark ? "Light" : "Dark")}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+        >
             {isDark ? (
                 <Icon viewBox="0 0 24 24" fill="none">
                     <path
@@ -55,7 +56,9 @@ const Button = styled.button`
 
     cursor: pointer;
 
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
 
     &:hover {
         background: rgba(128, 128, 128, 0.15);
