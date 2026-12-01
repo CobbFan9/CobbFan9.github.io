@@ -12,6 +12,8 @@ import DiffView from "../components/loc-bundle/diff-view";
 
 export default function LocBundle() {
     const [versions, setVersions] = useState<LocVersion[]>([]);
+    const [showAll, setShowAll] = useState(false);
+    const diffViewRef = useRef<HTMLDivElement>(null);
     let oldVerRef = useRef(getEmptyVersion());
     let newVerRef = useRef(getEmptyVersion());
     let locDiff = useRef<LocDiff>({
@@ -62,11 +64,14 @@ export default function LocBundle() {
         notify: notify,
     };
 
-    const [showAll, setShowAll] = useState(false);
+    useEffect(() => {
+        if (!showAll) return;
 
-    const showAllSetter = () => {
-        setShowAll(true);
-    };
+        diffViewRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    }, [showAll]);
 
     return (
         <LocBundleCtx.Provider value={ctx}>
@@ -84,9 +89,9 @@ export default function LocBundle() {
                         </Paragraph>
                     </CardRow>
                 </Card>
-                <VersionSelect onAdd={showAllSetter} />
+                <VersionSelect onAdd={() => setShowAll(true)} />
 
-                {showAll && <DiffView />}
+                {showAll && <DiffView ref={diffViewRef} />}
             </Page>
         </LocBundleCtx.Provider>
     );

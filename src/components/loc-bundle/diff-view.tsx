@@ -10,7 +10,11 @@ import DiffModalView from "./diff-modal-view";
 import { useLocBundleContext } from "../../ts/loc-bundle/context";
 import type { LocDiff, DiffFilter } from "../../ts/loc-bundle/loader";
 
-export default function DiffView() {
+interface DiffViewProps {
+    ref: React.Ref<HTMLDivElement>;
+}
+
+export default function DiffView({ ref }: DiffViewProps) {
     const ctx = useLocBundleContext();
 
     const [filter, setFilter] = useState<DiffFilter>("new");
@@ -61,7 +65,7 @@ export default function DiffView() {
     }, [selectedItem, filter, diff]);
 
     return (
-        <Card>
+        <Card ref={ref} style={{ scrollMarginTop: "20px" }}>
             <CardRow>
                 <FilterView filter={filter} setFilter={setFilter} />
             </CardRow>
