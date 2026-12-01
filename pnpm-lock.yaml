@@ -179,8 +179,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0
       '@cobbfan9/asset-studio-web':
-        specifier: ^3.4.1
-        version: 3.4.1(@types/node@26.6.6)
+        specifier: ^3.4.2
+        version: 3.4.2(@types/node@26.6.6)
       '@cobbfan9/html-to-image':
         specifier: ^1.13.1
         version: 1.13.1
@@ -327,8 +327,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cobbfan9/asset-studio-web@3.4.1':
-    resolution: {integrity: sha512-2zb7wNBgH9IoSuv4pclHwCG5xoddK6Jq+sEk7aV84GMa6n5oztoZsHT+cHbQI/Yq5tby0RYlgGpIf/ZCktdEVw==}
+  '@cobbfan9/asset-studio-web@3.4.2':
+    resolution: {integrity: sha512-fYX5eUbDTbnzgO5vlUBkgBORPpIJaA0L5mjVtyKuf6Xt5Vtv1n6o2czl5J19jcLIcxfj3gcVMKshbZwxNrbZQg==}
     engines: {node: v26.x}
 
   '@cobbfan9/html-to-image@1.13.1':
@@ -1914,7 +1914,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cobbfan9/asset-studio-web@3.4.1(@types/node@26.6.6)':
+  '@cobbfan9/asset-studio-web@3.4.2(@types/node@26.6.6)':
     dependencies:
       lzma1: 0.8.0
       sharp: 0.35.6(@types/node@26.6.6)

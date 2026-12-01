@@ -17,7 +17,7 @@
     },
     "dependencies": {
         "@bufbuild/protobuf": "^2.17.0",
-        "@cobbfan9/asset-studio-web": "^3.4.1",
+        "@cobbfan9/asset-studio-web": "^3.4.2",
         "@cobbfan9/html-to-image": "^1.13.1",
         "chart.js": "^4.6.1",
         "chartjs-chart-matrix": "^3.1.0",
